@@ -230,7 +230,10 @@
 
   // galerie + lightbox (images et affiches de l'équipage)
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const shotMeta = (b) => `<b>${esc(b.dataset.lieu)}</b> · ${esc(b.dataset.date)} · ${esc(b.dataset.astronaute)}`;
+  const shotMeta = (b) => {
+    const parts = [b.dataset.date, b.dataset.astronaute].filter(Boolean).map(esc);
+    return b.dataset.lieu ? [`<b>${esc(b.dataset.lieu)}</b>`, ...parts].join(" · ") : "Légende à venir";
+  };
   const crewMeta = (b) => {
     const li = b.closest(".crew__member");
     return `<b>${esc(li.querySelector(".crew__name").textContent)}</b> · ${esc(li.querySelector(".crew__role").textContent)}`;
@@ -240,7 +243,7 @@
 
   shots.forEach((b) => {
     b.closest(".shot").querySelector(".shot__meta").innerHTML = shotMeta(b);
-    b.setAttribute("aria-label", `Agrandir l'image : ${b.dataset.lieu}`);
+    b.setAttribute("aria-label", `Agrandir l'image : ${b.dataset.lieu || b.querySelector("img").alt}`);
   });
   posters.forEach((b) => b.setAttribute("aria-label", `Voir l'affiche de ${b.dataset.cap}`));
 
