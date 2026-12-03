@@ -228,48 +228,59 @@
     history.replaceState(null, "", location.pathname + location.search);
   }));
 
-  // galerie + lightbox
-  const shots = [...document.querySelectorAll(".shot__btn")];
+  // galerie + lightbox (images et affiches de l'équipage)
   const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const metaHTML = (b) => `<b>${esc(b.dataset.lieu)}</b> · ${esc(b.dataset.date)} · ${esc(b.dataset.astronaute)}`;
-  const ready = shots.filter((b) => b.dataset.src);
+  const shotMeta = (b) => `<b>${esc(b.dataset.lieu)}</b> · ${esc(b.dataset.date)} · ${esc(b.dataset.astronaute)}`;
+  const crewMeta = (b) => {
+    const li = b.closest(".crew__member");
+    return `<b>${esc(li.querySelector(".crew__name").textContent)}</b> · ${esc(li.querySelector(".crew__role").textContent)}`;
+  };
+  const shots = [...document.querySelectorAll(".shot__btn")].filter((b) => b.dataset.src);
+  const posters = [...document.querySelectorAll(".crew__frame[data-src]")];
 
-  ready.forEach((b) => {
-    b.closest(".shot").querySelector(".shot__meta").innerHTML = metaHTML(b);
+  shots.forEach((b) => {
+    b.closest(".shot").querySelector(".shot__meta").innerHTML = shotMeta(b);
     b.setAttribute("aria-label", `Agrandir l'image : ${b.dataset.lieu}`);
   });
+  posters.forEach((b) => b.setAttribute("aria-label", `Voir l'affiche de ${b.dataset.cap}`));
 
   const lb = document.querySelector(".lightbox");
-  if (lb && ready.length && typeof lb.showModal === "function") {
+  if (lb && typeof lb.showModal === "function") {
     const img = lb.querySelector(".lightbox__img");
     const count = lb.querySelector(".lightbox__count");
     const meta = lb.querySelector(".lightbox__meta");
-    let current = 0;
+    const nav = lb.querySelectorAll(".lightbox__prev, .lightbox__next");
+    let group = [], metaOf = shotMeta, current = 0;
 
     const show = (i) => {
-      current = (i + ready.length) % ready.length;
-      const b = ready[current];
+      current = (i + group.length) % group.length;
+      const b = group[current];
       img.src = b.dataset.src;
-      img.alt = b.querySelector("img")?.alt || b.dataset.lieu;
-      count.textContent = `${String(current + 1).padStart(2, "0")} / ${String(ready.length).padStart(2, "0")}`;
-      meta.innerHTML = metaHTML(b);
-      [current + 1, current - 1].forEach((n) => { new Image().src = ready[(n + ready.length) % ready.length].dataset.src; });
+      img.alt = b.querySelector("img")?.alt || "";
+      count.textContent = `${String(current + 1).padStart(2, "0")} / ${String(group.length).padStart(2, "0")}`;
+      meta.innerHTML = metaOf(b);
+      [current + 1, current - 1].forEach((n) => { new Image().src = group[(n + group.length) % group.length].dataset.src; });
     };
-
-    ready.forEach((b, i) => b.addEventListener("click", () => {
+    const bind = (list, fn) => list.forEach((b, i) => b.addEventListener("click", () => {
+      group = list; metaOf = fn;
+      nav.forEach((n) => (n.hidden = list.length < 2));
       show(i);
       lb.showModal();
       document.body.style.overflow = "hidden";
     }));
+    bind(shots, shotMeta);
+    bind(posters, crewMeta);
+
     lb.addEventListener("close", () => {
       document.body.style.overflow = "";
-      ready[current].focus();
+      group[current]?.focus();
     });
     lb.querySelector(".lightbox__close").addEventListener("click", () => lb.close());
     lb.querySelector(".lightbox__prev").addEventListener("click", () => show(current - 1));
     lb.querySelector(".lightbox__next").addEventListener("click", () => show(current + 1));
     lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lightbox__figure")) lb.close(); });
     lb.addEventListener("keydown", (e) => {
+      if (group.length < 2) return;
       if (e.key === "ArrowRight") show(current + 1);
       if (e.key === "ArrowLeft") show(current - 1);
     });
@@ -277,12 +288,11 @@
     let x0 = null;
     lb.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
     lb.addEventListener("touchend", (e) => {
-      if (x0 === null) return;
+      if (x0 === null || group.length < 2) return;
       const dx = e.changedTouches[0].clientX - x0;
       if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
       x0 = null;
     });
-    if (ready.length < 2) lb.querySelectorAll(".lightbox__prev, .lightbox__next").forEach((n) => (n.hidden = true));
   }
 
   // horloge utc

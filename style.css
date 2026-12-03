@@ -306,9 +306,22 @@ strong { font-weight: 700; color: var(--cream); }
 .crew-section { padding: clamp(5rem, 12vw, 9rem) 0; }
 .crew { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1rem, 2.2vw, 1.75rem); }
 .crew__member { border-top: 1px solid var(--line); padding-top: 1.2rem; }
-.crew__frame { position: relative; overflow: hidden; margin-bottom: 1.2rem; border: 1px solid var(--line); background: var(--night); }
-.crew__poster { display: block; width: 100%; height: auto; aspect-ratio: 800 / 1129; object-fit: cover; transition: transform .8s var(--ease), filter .8s var(--ease); filter: saturate(.9); }
-.crew__member:hover .crew__poster { transform: scale(1.04); filter: saturate(1.1); }
+.crew__frame {
+  position: relative; display: block; width: 100%; padding: 0; margin: 0 0 1.2rem; cursor: zoom-in;
+  overflow: hidden; border: 1px solid var(--line); background: var(--night); aspect-ratio: 5 / 4;
+}
+/* on ne garde que le portrait : le texte de l'affiche est repris en HTML dessous, lisible */
+.crew__poster { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 8%; filter: saturate(.9); transition: transform .8s var(--ease), filter .8s var(--ease); }
+.crew__frame::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(27,1,2,.55), transparent 45%); pointer-events: none; }
+.crew__zoom {
+  position: absolute; z-index: 1; right: .8rem; bottom: .8rem; padding: .45rem .7rem;
+  font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; color: var(--cream);
+  background: rgba(27,1,2,.7); border: 1px solid rgba(245,244,223,.3);
+  opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease), transform .4s var(--ease);
+}
+.crew__frame:hover .crew__poster, .crew__frame:focus-visible .crew__poster { transform: scale(1.04); filter: saturate(1.1); }
+.crew__frame:hover .crew__zoom, .crew__frame:focus-visible .crew__zoom { opacity: 1; transform: none; }
+@media (hover: none) { .crew__zoom { opacity: 1; transform: none; } }
 .crew__rank { color: var(--amber); }
 .crew__name { font-size: clamp(1.3rem, 1.1rem + .8vw, 1.8rem); line-height: 1.05; margin: .3rem 0 .4rem; }
 .crew__role { margin: 0 0 .5rem; color: var(--cream); font-weight: 700; }
