@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gourmandises Studio | Cellule de communication du CCA | Mission AURORA</title>
+  <meta name="description" content="Gourmandises Studio, cellule de communication du Centre de Contrôle Aurora, suit en direct la mission AURORA : l'Odyssey IV en orbite autour de Kepler-452c.">
+  <meta name="theme-color" content="#1B0102">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=5">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- header -->
+  <header class="header">
+    <a class="brand" href="#top" aria-label="Gourmandises Studio, retour en haut">
+      <img class="brand__logo" src="assets/logo-full-creme.svg" alt="" width="894" height="129">
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="#mission">Mission</a>
+      <a href="#odyssey">Odyssey IV</a>
+      <a href="#equipage">Équipage</a>
+      <a href="#cellule">La cellule</a>
+      <a class="nav__cta" href="#contact">Contact presse</a>
+    </nav>
+
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="contenu">
+    <!-- héro -->
+    <section class="hero" aria-labelledby="hero-title">
+      <canvas class="hero__canvas" aria-hidden="true"></canvas>
+      <div class="hero__fallback" aria-hidden="true"></div>
+
+      <div class="hero__top">
+        <p class="mono">Centre de Contrôle Aurora<br><span class="muted">Cellule de communication</span></p>
+        <p class="mono hero__status">
+          <span class="live live--blue"><i aria-hidden="true"></i>Liaison Odyssey IV active</span>
+          <span class="muted">UTC <span data-clock>--:--:--</span></span>
+        </p>
+      </div>
+
+      <ul class="annot" aria-hidden="true">
+        <li class="annot__item annot__item--a"><span>Kepler-452c</span></li>
+        <li class="annot__item annot__item--b"><span>Odyssey IV · orbite</span></li>
+        <li class="annot__item annot__item--c"><span>1 400 années-lumière</span></li>
+      </ul>
+
+      <div class="hero__content">
+        <p class="mono hero__kicker reveal">Programme AURORA · An 2079 · En direct</p>
+        <h1 class="hero__title" id="hero-title">
+          <span class="hero__line reveal">Aurora</span>
+        </h1>
+        <div class="hero__bottom">
+          <p class="hero__lead reveal">
+            Après 18 mois de voyage, le vaisseau <strong>Odyssey IV</strong> est en orbite autour de
+            <strong>Kepler-452c</strong>, à 1 400 années-lumière de la Terre. Les premières images de la
+            surface sont imminentes. Huit milliards de témoins attendent&nbsp;: nous vous servons chaque
+            transmission, tout juste sortie du four.
+          </p>
+          <div class="hero__actions reveal">
+            <a class="btn btn--frame" href="#mission"><span>Suivre la mission</span></a>
+            <a class="btn btn--ghost" href="#equipage">Rencontrer l'équipage</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- chiffres -->
+    <dl class="facts" aria-label="La mission en chiffres">
+      <div class="facts__item"><dt class="mono">Distance</dt><dd>1 400 <small>années-lumière</small></dd></div>
+      <div class="facts__item"><dt class="mono">Équipage</dt><dd>6 <small>astronautes</small></dd></div>
+      <div class="facts__item"><dt class="mono">Vaisseau</dt><dd>340 <small>mètres</small></dd></div>
+      <div class="facts__item"><dt class="mono">Voyage</dt><dd>18 <small>mois</small></dd></div>
+    </dl>
+
+    <!-- la mission -->
+    <section class="mission" id="mission" aria-labelledby="mission-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="mono label reveal">[ 01 ] La mission</p>
+          <h2 class="section-title reveal" id="mission-title">32 ans pour<br><em>une première image.</em></h2>
+          <p class="section-intro reveal">
+            Le programme AURORA, lancé par l'Agence Spatiale Internationale, a un objectif&nbsp;: atteindre
+            Kepler-452c en moins de 20 ans. Voici le chemin parcouru jusqu'à aujourd'hui.
+          </p>
+        </div>
+
+        <ol class="timeline">
+          <li class="timeline__item reveal">
+            <span class="timeline__year">2047</span>
+            <div>
+              <h3>La découverte</h3>
+              <p>Les télescopes spatiaux de nouvelle génération détectent des signatures atmosphériques inhabituelles sur Kepler-452c, une exoplanète rocheuse dans la zone habitable de son étoile. La communauté scientifique s'enflamme.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__year">2058</span>
+            <div>
+              <h3>Le programme AURORA</h3>
+              <p>L'Agence Spatiale Internationale engage 2&nbsp;000 milliards de crédits pour concevoir le premier vaisseau interstellaire habité.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__year">2071</span>
+            <div>
+              <h3>L'Odyssey IV</h3>
+              <p>Après 13 ans de construction en orbite terrestre, le vaisseau est achevé.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__year">2072</span>
+            <div>
+              <h3>L'équipage</h3>
+              <p>6 astronautes sont retenus parmi 12&nbsp;000 candidats, puis suivent 5 ans d'entraînement intensif.</p>
+            </div>
+          </li>
+          <li class="timeline__item reveal">
+            <span class="timeline__year">2077</span>
+            <div>
+              <h3>Le lancement</h3>
+              <p>L'Odyssey IV quitte l'orbite terrestre sous les yeux de 8 milliards de témoins.</p>
+            </div>
+          </li>
+          <li class="timeline__item timeline__item--now reveal">
+            <span class="timeline__year">2079</span>
+            <div>
+              <h3>Maintenant <span class="live mono"><i aria-hidden="true"></i>En direct</span></h3>
+              <p>L'Odyssey IV est en orbite autour de Kepler-452c. Les premières images de la surface sont imminentes. Sur Terre, le Centre de Contrôle Aurora coordonne l'ensemble des communications.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- odyssey iv -->
+    <section class="ship" id="odyssey" aria-labelledby="ship-title">
+      <div class="container ship__grid">
+        <div>
+          <p class="mono label reveal">[ 02 ] Le vaisseau</p>
+          <h2 class="section-title reveal" id="ship-title">Odyssey IV</h2>
+          <p class="section-intro reveal">
+            Un bijou technologique de 340 mètres de long, achevé en 2071 après 13 ans de construction en
+            orbite terrestre.
+          </p>
+        </div>
+        <ul class="specs">
+          <li class="spec reveal">
+            <span class="mono spec__k">Propulsion</span>
+            <span class="spec__v">Ionique de 4<sup>e</sup> génération</span>
+          </li>
+          <li class="spec reveal">
+            <span class="mono spec__k">Protection</span>
+            <span class="spec__v">Bouclier anti-radiations</span>
+          </li>
+          <li class="spec reveal">
+            <span class="mono spec__k">Habitat</span>
+            <span class="spec__v">Modules de vie en gravité artificielle</span>
+          </li>
+          <li class="spec reveal">
+            <span class="mono spec__k">Destination</span>
+            <span class="spec__v">Kepler-452c, zone habitable</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- bandeau -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker__track">
+        <span>Odyssey IV en orbite</span><b>✦</b><span>Kepler-452c</span><b>✦</b><span>Gourmandises Studio</span><b>✦</b><span>Fraîchement servi depuis 1 400 années-lumière</span><b>✦</b>
+        <span>Odyssey IV en orbite</span><b>✦</b><span>Kepler-452c</span><b>✦</b><span>Gourmandises Studio</span><b>✦</b><span>Fraîchement servi depuis 1 400 années-lumière</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- équipage -->
+    <section class="crew-section" id="equipage" aria-labelledby="crew-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="mono label reveal">[ 03 ] Équipage</p>
+          <h2 class="section-title reveal" id="crew-title">Six à bord</h2>
+          <p class="section-intro reveal">Six astronautes retenus parmi 12&nbsp;000 candidats, après 5 ans d'entraînement intensif.</p>
+        </div>
+
+        <ul class="crew">
+          <li class="crew__member reveal">
+            <div class="crew__avatar" aria-hidden="true"><span>ER</span></div>
+            <p class="mono crew__rank">Cdt.</p>
+            <h3 class="crew__name">E. Ripley</h3>
+            <p class="crew__role">Commandante de mission</p>
+            <p class="crew__bio">20 ans d'expérience, a dirigé 3 missions orbitales.</p>
+          </li>
+          <li class="crew__member reveal">
+            <div class="crew__avatar" aria-hidden="true"><span>SP</span></div>
+            <p class="mono crew__rank">Dr.</p>
+            <h3 class="crew__name">S. Patel</h3>
+            <p class="crew__role">Chef scientifique</p>
+            <p class="crew__bio">Astrophysicien, spécialiste des exoplanètes.</p>
+          </li>
+          <li class="crew__member reveal">
+            <div class="crew__avatar" aria-hidden="true"><span>AL</span></div>
+            <p class="mono crew__rank">Lt.</p>
+            <h3 class="crew__name">A. Laurent</h3>
+            <p class="crew__role">Pilote EVA</p>
+            <p class="crew__bio">Expert en sorties extravéhiculaires et exploration de terrain.</p>
+          </li>
+          <li class="crew__member reveal">
+            <div class="crew__avatar" aria-hidden="true"><span>TW</span></div>
+            <p class="mono crew__rank">Spc.</p>
+            <h3 class="crew__name">T. Wong</h3>
+            <p class="crew__role">Ingénieure de bord</p>
+            <p class="crew__bio">Responsable des systèmes et des réparations.</p>
+          </li>
+          <li class="crew__member reveal">
+            <div class="crew__avatar" aria-hidden="true"><span>ES</span></div>
+            <p class="mono crew__rank">Dr.</p>
+            <h3 class="crew__name">E. Silva</h3>
+            <p class="crew__role">Médecin de bord</p>
+            <p class="crew__bio">Spécialiste en médecine spatiale longue durée.</p>
+          </li>
+          <li class="crew__member reveal">
+            <div class="crew__avatar" aria-hidden="true"><span>ND</span></div>
+            <p class="mono crew__rank">Spc.</p>
+            <h3 class="crew__name">N. Davis</h3>
+            <p class="crew__role">Officier communications</p>
+            <p class="crew__bio">Gère le lien entre l'Odyssey IV et la Terre.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- à propos -->
+    <section class="about" id="cellule" aria-labelledby="about-title">
+      <div class="container about__grid">
+        <div class="about__head">
+          <p class="mono label reveal">[ 04 ] À propos</p>
+          <h2 class="section-title reveal" id="about-title">La cellule<br><em>Gourmandises<br>Studio</em></h2>
+          <img class="star about__star" src="assets/star.svg" alt="" aria-hidden="true">
+        </div>
+
+        <div class="about__body">
+          <p class="about__intro reveal">
+            Nous sommes l'une des cellules de communication du Centre de Contrôle Aurora. Notre rôle&nbsp;:
+            recevoir les transmissions de l'Odyssey IV et les transformer en informations claires,
+            fiables et accessibles à tous.
+          </p>
+          <p class="reveal">
+            Découvertes scientifiques, incidents techniques, moments d'émotion&nbsp;: chaque nouvelle venue de
+            Kepler-452c passe entre nos mains avant d'arriver jusqu'à vous. Comme en pâtisserie, tout est
+            affaire de dosage. Un peu de science, beaucoup de clarté, et une présentation soignée.
+          </p>
+        </div>
+      </div>
+
+      <div class="container">
+        <p class="mono label recipe__label reveal">La recette de la cellule</p>
+        <ol class="cards">
+          <li class="card reveal">
+            <span class="card__num mono">01 · COMM</span>
+            <h3>Rédaction</h3>
+            <p>Communiqués de presse, déclarations officielles, éléments de langage.</p>
+          </li>
+          <li class="card reveal">
+            <span class="card__num mono">02 · CREA</span>
+            <h3>Visuel</h3>
+            <p>Visuels réseaux sociaux, infographies, représentations artistiques.</p>
+          </li>
+          <li class="card reveal">
+            <span class="card__num mono">03 · MULTI</span>
+            <h3>Vidéo</h3>
+            <p>Capsules vidéo, séquences narratives, transmissions de l'équipage.</p>
+          </li>
+          <li class="card reveal">
+            <span class="card__num mono">04 · DEV</span>
+            <h3>Web</h3>
+            <p>Sites, pages d'information, galeries et tableaux de bord de la mission.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- contact presse -->
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="container contact__inner">
+        <p class="mono label reveal">[ 05 ] Contact presse</p>
+        <h2 class="contact__title reveal" id="contact-title">Le monde attend<br>de nos nouvelles.</h2>
+        <p class="contact__text reveal">Journalistes, médias, curieux&nbsp;: la cellule vous répond.</p>
+        <a class="btn btn--dark reveal" href="mailto:presse.gourmandises@cca.aurora"><span>Écrire à la cellule</span></a>
+        <p class="mono contact__mail reveal">presse.gourmandises@cca.aurora</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <img class="brand__logo" src="assets/logo-full-creme.svg" alt="Gourmandises Studio" width="894" height="129">
+        <p class="mono muted">Cellule de communication<br>du Centre de Contrôle Aurora</p>
+      </div>
+
+      <div>
+        <p class="mono footer__label">Navigation</p>
+        <ul class="footer__links">
+          <li><a href="#mission">Mission</a></li>
+          <li><a href="#odyssey">Odyssey IV</a></li>
+          <li><a href="#equipage">Équipage</a></li>
+          <li><a href="#cellule">La cellule</a></li>
+          <li><a href="#contact">Contact presse</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <p class="mono footer__label">Crédits</p>
+        <ul class="footer__links">
+          <li>Conception, design et développement : Gourmandises Studio</li>
+          <li>Hackathon AURORA · MMI · 3 et 4 décembre 2026</li>
+          <li>Typographies : BBH Hegarty, Anonymous Pro (Google Fonts)</li>
+          <li class="muted">Univers fictif : la mission AURORA est un scénario de hackathon.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__sign" aria-hidden="true">
+      <img class="star footer__star" src="assets/star.svg" alt="">
+      <p class="footer__giant">Gourmandises</p>
+    </div>
+
+    <div class="footer__bar">
+      <div class="container footer__bottom">
+        <span class="mono">© 2026 Gourmandises Studio · CCA</span>
+        <a class="mono" href="#top">Retour en orbite ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="main.js?v=5"></script>
+</body>
+</html>
