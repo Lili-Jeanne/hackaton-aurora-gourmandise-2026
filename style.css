@@ -400,6 +400,7 @@ strong { font-weight: 700; color: var(--cream); }
   background: linear-gradient(180deg, var(--amber) 0%, var(--red) 55%, var(--ember) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
 }
+.footer__giant span { display: block; }
 .star { display: block; height: auto; }
 .footer__star { width: clamp(56px, 6vw, 90px); margin-bottom: clamp(.6rem, 1.5vw, 1.2rem); }
 .about__star { width: 64px; margin-top: 2.2rem; animation: twinkle 6s var(--ease) infinite; }
