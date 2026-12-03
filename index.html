@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=6">
+  <link rel="stylesheet" href="style.css?v=7">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
@@ -26,6 +26,7 @@
       <a href="#mission">Mission</a>
       <a href="#odyssey">Odyssey IV</a>
       <a href="#equipage">Équipage</a>
+      <a href="#journal">Journal</a>
       <a href="#cellule">La cellule</a>
       <a class="nav__cta" href="#contact">Contact presse</a>
     </nav>
@@ -238,11 +239,44 @@
       </div>
     </section>
 
+    <!-- journal de bord -->
+    <section class="journal" id="journal" aria-labelledby="journal-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="mono label reveal">[ 04 ] Journal de bord</p>
+          <h2 class="section-title reveal" id="journal-title">Journal<br><em>de bord technique.</em></h2>
+          <p class="section-intro reveal">
+            Chaque anomalie signalée par l'Odyssey IV est consignée ici, en toute transparence&nbsp;: nature,
+            gravité, statut et résolution. Le journal est mis à jour à chaque nouvelle transmission.
+          </p>
+        </div>
+
+        <dl class="journal__board reveal" aria-label="État des systèmes de l'Odyssey IV">
+          <div class="journal__state"><dt class="mono">État de la mission</dt><dd data-state>--</dd></div>
+          <div><dt class="mono">Incidents consignés</dt><dd data-count="total">0</dd></div>
+          <div><dt class="mono">En cours</dt><dd data-count="en-cours">0</dd></div>
+          <div><dt class="mono">Résolus</dt><dd data-count="resolu">0</dd></div>
+        </dl>
+
+        <div class="journal__tools reveal">
+          <div class="journal__filters" role="group" aria-label="Filtrer les incidents">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Tous</button>
+            <button class="chip" type="button" data-filter="en-cours" aria-pressed="false">En cours</button>
+            <button class="chip" type="button" data-filter="resolu" aria-pressed="false">Résolus</button>
+          </div>
+          <p class="mono muted">Dernière mise à jour <span class="journal__updated" data-updated>--</span></p>
+        </div>
+
+        <ol class="logs" data-logs aria-label="Incidents"></ol>
+        <noscript><p class="mono muted">Activez JavaScript pour consulter le journal de bord.</p></noscript>
+      </div>
+    </section>
+
     <!-- à propos -->
     <section class="about" id="cellule" aria-labelledby="about-title">
       <div class="container about__grid">
         <div class="about__head">
-          <p class="mono label reveal">[ 04 ] À propos</p>
+          <p class="mono label reveal">[ 05 ] À propos</p>
           <h2 class="section-title reveal" id="about-title">La cellule<br><em>Gourmandises<br>Studio</em></h2>
           <img class="star about__star" src="assets/star.svg" alt="" aria-hidden="true">
         </div>
@@ -291,7 +325,7 @@
     <!-- contact presse -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__inner">
-        <p class="mono label reveal">[ 05 ] Contact presse</p>
+        <p class="mono label reveal">[ 06 ] Contact presse</p>
         <h2 class="contact__title reveal" id="contact-title">Le monde attend<br>de nos nouvelles.</h2>
         <p class="contact__text reveal">Journalistes, médias, curieux&nbsp;: la cellule vous répond.</p>
         <a class="btn btn--dark reveal" href="mailto:presse.gourmandises@cca.aurora"><span>Écrire à la cellule</span></a>
@@ -314,6 +348,7 @@
           <li><a href="#mission">Mission</a></li>
           <li><a href="#odyssey">Odyssey IV</a></li>
           <li><a href="#equipage">Équipage</a></li>
+          <li><a href="#journal">Journal de bord</a></li>
           <li><a href="#cellule">La cellule</a></li>
           <li><a href="#contact">Contact presse</a></li>
         </ul>
@@ -343,6 +378,7 @@
     </div>
   </footer>
 
-  <script src="main.js?v=6"></script>
+  <script src="journal.js?v=7"></script>
+  <script src="main.js?v=7"></script>
 </body>
 </html>
