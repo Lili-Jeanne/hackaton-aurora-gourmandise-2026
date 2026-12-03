@@ -10,11 +10,29 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=12">
-  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="style.css?v=15">
+  <script>
+    // mode dégradé (EVT04-C) actif par défaut ; ?tempete=0 ou le bouton du bandeau le coupent
+    (function (d) {
+      d.classList.add("js");
+      var q = new URLSearchParams(location.search).get("tempete"), off;
+      try { off = q ? q === "0" : sessionStorage.getItem("aurora-tempete") === "0"; } catch (e) { off = q === "0"; }
+      if (!off) d.classList.add("is-degraded");
+    })(document.documentElement);
+  </script>
 </head>
 <body>
   <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- bandeau d'alerte : état des communications -->
+  <div class="alert" role="status" aria-live="polite">
+    <p class="alert__msg">
+      <span class="alert__dot" aria-hidden="true"></span>
+      <b class="alert__state" data-alert-state>Alerte tempête solaire</b>
+      <span class="alert__detail" data-alert-detail>Communications Terre · Odyssey IV dégradées · Signal <span data-signal>34</span>&nbsp;%</span>
+    </p>
+    <button class="alert__toggle" type="button" aria-pressed="true" data-storm-toggle>Rétablir la liaison</button>
+  </div>
 
   <!-- header -->
   <header class="header">
@@ -46,7 +64,7 @@
       <div class="hero__top">
         <p class="mono">Centre de Contrôle Aurora<br><span class="muted">Cellule de communication</span></p>
         <p class="mono hero__status">
-          <span class="live live--blue"><i aria-hidden="true"></i>Liaison Odyssey IV active</span>
+          <span class="live live--blue" data-link-status><i aria-hidden="true"></i><span>Liaison Odyssey IV active</span></span>
           <span class="muted">UTC <span data-clock>--:--:--</span></span>
         </p>
       </div>
@@ -426,7 +444,7 @@
     </div>
   </footer>
 
-  <script src="journal.js?v=12"></script>
-  <script src="main.js?v=12"></script>
+  <script src="journal.js?v=15"></script>
+  <script src="main.js?v=15"></script>
 </body>
 </html>

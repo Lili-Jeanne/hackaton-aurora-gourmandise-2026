@@ -20,6 +20,7 @@
       uniform vec2  uMouse;
       uniform vec2  uCenter;
       uniform float uRadius;
+      uniform float uStorm;
 
       float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
       float noise(vec2 p){
@@ -50,6 +51,12 @@
       void main(){
         vec2 uv = gl_FragCoord.xy / uRes;
         vec2 p  = (gl_FragCoord.xy - 0.5 * uRes) / uRes.y;
+
+        // tempête solaire : bandes horizontales décalées par à-coups
+        float tick = floor(uTime * 9.0);
+        float band = floor(uv.y * 46.0);
+        float jump = hash(vec2(band, tick));
+        p.x += uStorm * step(0.88, jump) * (jump - 0.88) * 2.2;
         float T = uTime * 0.05;
 
         // fond
@@ -88,6 +95,12 @@
         col *= mix(0.55, 1.0, vig);
         col += (hash(gl_FragCoord.xy + fract(uTime) * 100.0) - 0.5) * 0.07;
 
+        // tempête : lignes de bruit, canal rouge décalé, baisses de signal
+        float line = step(0.975, hash(vec2(floor(gl_FragCoord.y * 0.6), tick)));
+        col += uStorm * line * vec3(0.35, 0.3, 0.25);
+        col.r += uStorm * step(0.88, jump) * 0.18;
+        col *= 1.0 - uStorm * 0.35 * step(0.93, hash(vec2(tick, 3.1)));
+
         gl_FragColor = vec4(col, 1.0);
       }`;
 
@@ -122,6 +135,7 @@
         mouse: gl.getUniformLocation(prog, "uMouse"),
         center: gl.getUniformLocation(prog, "uCenter"),
         radius: gl.getUniformLocation(prog, "uRadius"),
+        storm: gl.getUniformLocation(prog, "uStorm"),
       };
 
       const mouse = { x: 0, y: 0, tx: 0, ty: 0 };
@@ -157,6 +171,7 @@
         mouse.y += (mouse.ty - mouse.y) * 0.04;
         gl.uniform1f(u.time, t);
         gl.uniform2f(u.mouse, mouse.x, mouse.y);
+        gl.uniform1f(u.storm, document.documentElement.classList.contains("is-degraded") ? 1 : 0);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
 
@@ -172,6 +187,7 @@
 
       if (reduceMotion) {
         draw(20);
+        document.addEventListener("stormchange", () => draw(20));
       } else {
         window.addEventListener("pointermove", (e) => {
           mouse.tx = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -297,6 +313,148 @@
       x0 = null;
     });
   }
+
+  /* ---------- MODE DÉGRADÉ : TEMPÊTE SOLAIRE (EVT04-C) ---------- */
+  const root = document.documentElement;
+  const toggle = document.querySelector("[data-storm-toggle]");
+  const alertState = document.querySelector("[data-alert-state]");
+  const alertDetail = document.querySelector("[data-alert-detail]");
+  const linkStatus = document.querySelector("[data-link-status] span");
+  const GLYPHS = "▓▒░█#%&@$*/\\<>=_";
+  let stormTimers = [];
+
+  const textNodes = () => {
+    const out = [];
+    const walk = document.createTreeWalker(document.getElementById("contenu"), NodeFilter.SHOW_TEXT, {
+      acceptNode: (n) => (n.data.trim().length > 12 && !n.parentElement.closest("script, button, [data-clock], .lightbox") ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+    });
+    while (walk.nextNode()) out.push(walk.currentNode);
+    return out;
+  };
+
+  // texte corrompu : quelques caractères remplacés un instant, puis restaurés
+  const corrupt = (nodes) => {
+    const visible = nodes.filter((n) => {
+      const r = n.parentElement.getBoundingClientRect();
+      return r.bottom > 0 && r.top < innerHeight;
+    });
+    const node = visible[Math.floor(Math.random() * visible.length)];
+    if (!node || node.__corrupt) return;
+    const original = node.data;
+    const chars = [...original];
+    const n = 2 + Math.floor(Math.random() * Math.min(7, chars.length / 6));
+    for (let k = 0; k < n; k++) {
+      const i = Math.floor(Math.random() * chars.length);
+      if (chars[i].trim()) chars[i] = GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
+    }
+    node.__corrupt = true;
+    node.data = chars.join("");
+    setTimeout(() => { node.data = original; node.__corrupt = false; }, 120 + Math.random() * 220);
+  };
+
+  // éléments du mode dégradé injectés une fois
+  const NOISE = ["Signal faible", "Flux instable", "Paquets perdus", "Retransmission…", "Signal 27 %", "Trames corrompues", "Liaison partielle"];
+  document.querySelectorAll("#contenu .label").forEach((l, i) => { l.dataset.noise = NOISE[i % NOISE.length]; });
+  const frames = [...document.querySelectorAll(".shot__btn, .crew__frame")];
+  frames.forEach((f) => f.insertAdjacentHTML("beforeend", '<span class="nosig" aria-hidden="true"><span>Signal perdu</span></span>'));
+  const partial = document.querySelector(".shot:nth-child(3) .shot__btn");
+  if (partial) partial.insertAdjacentHTML("beforeend", '<span class="partial" aria-hidden="true"><span>Réception partielle · <b data-recv>62</b>&nbsp;%</span></span>');
+
+  const log = document.createElement("div");
+  log.className = "storm-log";
+  log.setAttribute("aria-hidden", "true");
+  log.innerHTML = '<p class="storm-log__head">Journal de transmission</p><ol></ol>';
+  document.body.appendChild(log);
+  const LOG = [
+    "Éruption solaire classe X détectée",
+    "Paquet #4471 perdu · retransmission",
+    "Flux de protons élevé · blindage activé",
+    "Antenne grand gain : réalignement",
+    "Liaison montante coupée 3,2 s",
+    "Correction d'erreurs : 38 % des trames",
+    "Bascule sur l'antenne de secours",
+    "Image Kepler-452c : réception partielle",
+    "N. Davis : « Je tiens la liaison comme je peux. »",
+    "Synchronisation horloge de bord perdue",
+    "Paquet #4502 corrompu · rejeté",
+    "E. Ripley : « Équipage à l'abri, on attend que ça passe. »",
+  ];
+  let logIdx = 0;
+  const pushLog = () => {
+    const li = document.createElement("li");
+    li.innerHTML = `<time>${new Date().toISOString().slice(11, 19)}</time> ${LOG[logIdx++ % LOG.length]}`;
+    const ol = log.querySelector("ol");
+    ol.appendChild(li);
+    while (ol.children.length > 3) ol.firstElementChild.remove();
+  };
+
+  // chaque section « se reconnecte » la première fois qu'elle apparaît
+  const synced = new WeakSet();
+  const syncIO = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting || synced.has(e.target) || !root.classList.contains("is-degraded") || reduceMotion) return;
+      synced.add(e.target);
+      e.target.classList.add("is-syncing");
+      setTimeout(() => e.target.classList.remove("is-syncing"), 750);
+    });
+  }, { threshold: 0.2 });
+  document.querySelectorAll("#contenu > section:not(.hero)").forEach((s) => syncIO.observe(s));
+
+  const startStorm = () => {
+    if (reduceMotion) return;
+    const nodes = textNodes();
+    stormTimers.push(setInterval(() => corrupt(nodes), 450));
+    stormTimers.push(setInterval(() => {
+      document.querySelector("[data-signal]").textContent = 18 + Math.floor(Math.random() * 24);
+    }, 1400));
+    const tear = () => {
+      root.classList.add("is-tearing");
+      setTimeout(() => root.classList.remove("is-tearing"), 200);
+      stormTimers.push(setTimeout(tear, 5000 + Math.random() * 7000));
+    };
+    stormTimers.push(setTimeout(tear, 2500));
+
+    // coupures de signal sur les images visibles
+    const cut = () => {
+      const vis = frames.filter((f) => { const r = f.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; });
+      const f = vis[Math.floor(Math.random() * vis.length)];
+      if (f) { f.classList.add("is-nosignal"); setTimeout(() => f.classList.remove("is-nosignal"), 700 + Math.random() * 600); }
+      stormTimers.push(setTimeout(cut, 2500 + Math.random() * 3500));
+    };
+    stormTimers.push(setTimeout(cut, 1800));
+
+    // journal de transmission + réception partielle qui hésite
+    pushLog();
+    const nextLog = () => { pushLog(); stormTimers.push(setTimeout(nextLog, 2600 + Math.random() * 2400)); };
+    stormTimers.push(setTimeout(nextLog, 2200));
+    stormTimers.push(setInterval(() => {
+      const r = document.querySelector("[data-recv]");
+      if (r) r.textContent = 55 + Math.floor(Math.random() * 14);
+    }, 1700));
+  };
+  const stopStorm = () => {
+    stormTimers.forEach((t) => { clearInterval(t); clearTimeout(t); });
+    stormTimers = [];
+    root.classList.remove("is-tearing");
+    frames.forEach((f) => f.classList.remove("is-nosignal"));
+  };
+
+  const setStorm = (on) => {
+    root.classList.toggle("is-degraded", on);
+    toggle.setAttribute("aria-pressed", String(on));
+    toggle.textContent = on ? "Rétablir la liaison" : "Simuler la tempête";
+    alertState.textContent = on ? "Alerte tempête solaire" : "Liaison nominale";
+    alertDetail.innerHTML = on
+      ? 'Communications Terre · Odyssey IV dégradées · Signal <span data-signal>34</span>&nbsp;%'
+      : "Communications Terre · Odyssey IV rétablies · Signal 100&nbsp;%";
+    linkStatus.textContent = on ? "Liaison Odyssey IV instable" : "Liaison Odyssey IV active";
+    try { sessionStorage.setItem("aurora-tempete", on ? "1" : "0"); } catch (e) {}
+    stopStorm();
+    if (on) startStorm();
+    document.dispatchEvent(new Event("stormchange"));
+  };
+  toggle.addEventListener("click", () => setStorm(!root.classList.contains("is-degraded")));
+  setStorm(root.classList.contains("is-degraded"));
 
   // horloge utc
   const clock = document.querySelector("[data-clock]");
