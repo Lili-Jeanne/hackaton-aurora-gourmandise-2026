@@ -2,13 +2,6 @@
 
 Site statique : `index.html`, `style.css`, `main.js`. Aucune installation, aucun build.
 
-## Mettre en ligne
-
-**Netlify (le plus rapide, ~1 min)**
-1. Aller sur https://app.netlify.com/drop
-2. Glisser-déposer le dossier qui contient ces fichiers.
-3. Netlify donne une URL en `*.netlify.app` (renommable dans *Site configuration → Change site name*).
-
 **GitHub Pages**
 1. Créer un dépôt, y pousser les fichiers à la racine.
 2. *Settings → Pages → Source : Deploy from a branch → main / root*.
