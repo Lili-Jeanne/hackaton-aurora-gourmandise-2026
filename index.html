@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=15">
+  <link rel="stylesheet" href="style.css?v=16">
   <script>
     // mode dégradé (EVT04-C) actif par défaut ; ?tempete=0 ou le bouton du bandeau le coupent
     (function (d) {
@@ -45,6 +45,7 @@
       <a href="#odyssey">Odyssey IV</a>
       <a href="#equipage">Équipage</a>
       <a href="#images">Images</a>
+      <a class="nav__veille" href="#veille"><i aria-hidden="true"></i>Veille</a>
       <a href="#journal">Journal</a>
       <a href="#cellule">La cellule</a>
       <a class="nav__cta" href="#contact">Contact presse</a>
@@ -304,11 +305,58 @@
       <button class="lightbox__btn lightbox__next" type="button" aria-label="Image suivante">→</button>
     </dialog>
 
+    <!-- veille : signal anormal -->
+    <section class="veille" id="veille" aria-labelledby="veille-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="mono label reveal">[ 05 ] Veille signal</p>
+          <h2 class="section-title reveal" id="veille-title">Signal<br><em>non identifié.</em></h2>
+          <p class="section-intro reveal" data-veille-intro>
+            Les antennes de l'Odyssey IV écoutent Kepler-452c en continu. Une activité inhabituelle a été relevée&nbsp;;
+            les éléments sont en cours de vérification et seront communiqués dès leur validation.
+          </p>
+        </div>
+
+        <div class="veille__grid">
+          <!-- indicateur d'activité -->
+          <div class="scope reveal">
+            <div class="scope__head mono">
+              <span>Canal 07 · écoute continue</span>
+              <span class="live"><i></i><span>Activité anormale</span></span>
+            </div>
+            <div class="scope__screen">
+              <canvas class="scope__canvas" aria-hidden="true"></canvas>
+              <span class="scope__beacon" aria-hidden="true"><i></i><i></i><i></i></span>
+            </div>
+            <dl class="scope__foot">
+              <div><dt class="mono">Intensité relative</dt><dd><span data-scope-level>+312</span>&nbsp;%</dd></div>
+              <div><dt class="mono">Dernière impulsion</dt><dd><span data-scope-since>0</span>&nbsp;s</dd></div>
+              <div><dt class="mono">Impulsions relevées</dt><dd data-scope-count>47</dd></div>
+            </dl>
+          </div>
+
+          <!-- dernière alerte, remplie par veille.js -->
+          <article class="alerte reveal" data-alerte aria-live="polite">
+            <p class="mono muted">Chargement de la dernière alerte…</p>
+          </article>
+        </div>
+
+        <div class="majs reveal">
+          <div class="majs__head">
+            <h3 class="mono">Mises à jour</h3>
+            <p class="mono muted">Heures en UTC · temps de bord</p>
+          </div>
+          <ol class="majs__list" data-majs></ol>
+        </div>
+        <noscript><p class="mono muted">Activez JavaScript pour consulter la veille.</p></noscript>
+      </div>
+    </section>
+
     <!-- journal de bord -->
     <section class="journal" id="journal" aria-labelledby="journal-title">
       <div class="container">
         <div class="section-head">
-          <p class="mono label reveal">[ 05 ] Journal de bord</p>
+          <p class="mono label reveal">[ 06 ] Journal de bord</p>
           <h2 class="section-title reveal" id="journal-title">Journal<br><em>de bord technique.</em></h2>
           <p class="section-intro reveal">
             Chaque anomalie signalée par l'Odyssey IV est consignée ici, en toute transparence&nbsp;: nature,
@@ -341,7 +389,7 @@
     <section class="about" id="cellule" aria-labelledby="about-title">
       <div class="container about__grid">
         <div class="about__head">
-          <p class="mono label reveal">[ 06 ] À propos</p>
+          <p class="mono label reveal">[ 07 ] À propos</p>
           <h2 class="section-title reveal" id="about-title">La cellule<br><em>Gourmandises<br>Studio</em></h2>
           <img class="star about__star" src="assets/star.svg" alt="" aria-hidden="true">
         </div>
@@ -390,7 +438,7 @@
     <!-- contact presse -->
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="container contact__inner">
-        <p class="mono label reveal">[ 07 ] Contact presse</p>
+        <p class="mono label reveal">[ 08 ] Contact presse</p>
         <h2 class="contact__title reveal" id="contact-title">Le monde attend<br>de nos nouvelles.</h2>
         <p class="contact__text reveal">Journalistes, médias, curieux&nbsp;: la cellule vous répond.</p>
         <a class="btn btn--dark reveal" href="mailto:presse.gourmandises@cca.aurora"><span>Écrire à la cellule</span></a>
@@ -444,7 +492,8 @@
     </div>
   </footer>
 
-  <script src="journal.js?v=15"></script>
-  <script src="main.js?v=15"></script>
+  <script src="journal.js?v=16"></script>
+  <script src="veille.js?v=16"></script>
+  <script src="main.js?v=16"></script>
 </body>
 </html>
