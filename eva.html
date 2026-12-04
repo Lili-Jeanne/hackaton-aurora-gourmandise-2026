@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20">
+  <link rel="stylesheet" href="style.css?v=22">
   <script>
     // la tempête est passée au moment de l'EVA : mode dégradé seulement si on l'a gardé actif ou avec ?tempete=1
     (function (d) {
@@ -46,8 +46,9 @@
       <a href="index.html#equipage">Équipage</a>
       <a href="index.html#images">Images</a>
       <a href="index.html#veille">Veille</a>
-      <a class="nav__live is-active" href="eva.html" aria-current="page"><i aria-hidden="true"></i>EVA</a>
       <a href="index.html#journal">Journal</a>
+      <a href="index.html#cellule">La cellule</a>
+      <a class="nav__live is-current" href="eva.html" aria-current="page"><i aria-hidden="true"></i>EVA<span class="nav__more"> en direct</span></a>
       <a class="nav__cta" href="index.html#contact">Contact presse</a>
     </nav>
 
@@ -86,17 +87,37 @@
       <div class="container eva-main__grid">
         <figure class="map" aria-labelledby="map-cap">
           <div class="map__head mono">
-            <span id="map-cap">Vallée d'Aurelia · secteur 7</span>
+            <span id="map-cap">Carte interactive · vallée d'Aurelia, secteur 7</span>
             <span class="muted">Position transmise <b data-map-time>--:--</b></span>
           </div>
           <div class="map__frame">
-            <svg class="map__svg" viewBox="0 0 1000 640" role="img" aria-label="Carte du secteur 7 : parcours de l'équipe depuis le point de départ jusqu'à la structure" data-map></svg>
+            <svg class="map__svg" viewBox="0 0 1000 640" aria-label="Carte interactive du secteur 7 : parcours de l'équipe, étapes horodatées et points d'intérêt" data-map></svg>
+            <div class="map__zoom" role="group" aria-label="Zoom de la carte">
+              <button type="button" data-zoom="in" aria-label="Zoomer">+</button>
+              <button type="button" data-zoom="out" aria-label="Dézoomer">−</button>
+              <button type="button" data-zoom="crew" aria-label="Centrer sur les astronautes">◎</button>
+              <button type="button" data-zoom="reset" aria-label="Vue d'ensemble">⤢</button>
+            </div>
+            <div class="map__panel" data-poi-panel hidden aria-live="polite"></div>
+            <p class="map__replay-tag mono" aria-hidden="true">Relecture</p>
+          </div>
+          <div class="replay">
+            <button class="replay__play mono" type="button" data-replay-play aria-pressed="false"><i aria-hidden="true"></i><span>Rejouer le parcours</span></button>
+            <input class="replay__range" type="range" min="0" max="1000" value="1000" step="1" data-replay-range aria-label="Heure affichée sur la carte">
+            <output class="replay__time mono" data-replay-time>--:-- UTC</output>
+            <button class="replay__live mono" type="button" data-replay-live disabled>Direct</button>
           </div>
           <figcaption class="map__legend mono">
             <span><i class="lg lg--path"></i>Parcours</span>
             <span><i class="lg lg--crew"></i>Laurent · Wong</span>
             <span><i class="lg lg--target"></i>Structure</span>
             <span><i class="lg lg--zone"></i>Secteur 7</span>
+            <span class="map__filters" role="group" aria-label="Afficher les points d'intérêt">
+              <button class="poi-chip poi-chip--observation" type="button" data-poi-filter="observation" aria-pressed="true"><i></i>Observation</button>
+              <button class="poi-chip poi-chip--prelevement" type="button" data-poi-filter="prelevement" aria-pressed="true"><i></i>Prélèvement</button>
+              <button class="poi-chip poi-chip--image" type="button" data-poi-filter="image" aria-pressed="true"><i></i>Image</button>
+              <button class="poi-chip poi-chip--mesure" type="button" data-poi-filter="mesure" aria-pressed="true"><i></i>Mesure</button>
+            </span>
           </figcaption>
         </figure>
 
@@ -134,7 +155,7 @@
     </div>
   </footer>
 
-  <script src="eva.js?v=19"></script>
-  <script src="main.js?v=19"></script>
+  <script src="eva.js?v=22"></script>
+  <script src="main.js?v=22"></script>
 </body>
 </html>
