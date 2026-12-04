@@ -954,7 +954,7 @@ strong { font-weight: 700; color: var(--cream); }
 .chrono__item--key h4 { color: var(--amber); font-size: clamp(1.4rem, 1.1rem + 1vw, 2.1rem); }
 
 /* visuels */
-.disco__visuals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: clamp(1rem, 2vw, 1.5rem); }
+.disco__visuals { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 2vw, 1.5rem); }
 .dvis__img { position: relative; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid var(--line); background: var(--night); }
 .dvis:first-child .dvis__img { aspect-ratio: auto; height: 100%; min-height: 15rem; }
 .dvis:first-child { display: flex; flex-direction: column; }
@@ -962,7 +962,7 @@ strong { font-weight: 700; color: var(--cream); }
 .dvis__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .dvis__cap { display: flex; flex-wrap: wrap; gap: .3rem .8rem; margin: .8rem 0 0; color: var(--muted); font-size: .76rem; }
 .dvis__cap span { color: var(--amber); }
-.dvis__cap em { font-style: normal; width: 100%; padding-left: 1.6rem; opacity: .7; }
+.dvis__cap em { font-style: normal; flex-basis: 100%; padding-left: 1.6rem; opacity: .7; }
 
 /* faq */
 .faq { border-top: 1px solid var(--line); }
@@ -985,7 +985,7 @@ strong { font-weight: 700; color: var(--cream); }
   .disco__facts { grid-template-columns: repeat(3, 1fr); }
   .disco__facts > div:nth-child(4) { border-left: 0; }
   .disco__facts > div:nth-child(n+4) { border-top: 1px solid var(--line); }
-  .disco__visuals { grid-template-columns: 1fr 1fr; }
+  .disco__visuals { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .dvis:first-child { grid-column: 1 / -1; }
   .dvis:first-child .dvis__img { min-height: 0; aspect-ratio: 16 / 9; }
 }
@@ -999,7 +999,7 @@ strong { font-weight: 700; color: var(--cream); }
   .disco__facts > div:nth-child(-n+2) { border-top: 0; }
   .disco__facts > div:nth-child(2n) { border-left: 1px solid var(--line) !important; }
   .disco__facts > div:last-child { grid-column: 1 / -1; border-left: 0 !important; }
-  .disco__visuals { grid-template-columns: 1fr; }
+  .disco__visuals { grid-template-columns: minmax(0, 1fr); }
   .disco::before { top: 4rem; }
 }
 @media (prefers-reduced-motion: reduce) {
