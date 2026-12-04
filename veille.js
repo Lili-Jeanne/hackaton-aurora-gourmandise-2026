@@ -19,36 +19,36 @@ const VEILLE = {
 
   intro: {
     confidentiel:
-      "Les antennes de l'Odyssey IV écoutent Kepler-452c en continu. Une activité inhabituelle a été relevée ; les éléments sont en cours de vérification et seront communiqués dès leur validation.",
+      "Les capteurs de l'Odyssey IV surveillent Kepler-452c en continu. Une activité inhabituelle a été relevée ; les éléments sont en cours de vérification et seront communiqués dès leur validation.",
     public:
-      "Les antennes de l'Odyssey IV ont capté une émission périodique venue de la surface de Kepler-452c. L'agence AURORA lève aujourd'hui la confidentialité sur les premières données.",
+      "Les capteurs de l'Odyssey IV ont détecté un signal électromagnétique anormal dans la vallée d'Aurelia, secteur 7. Le Centre de Contrôle AURORA lève aujourd'hui la confidentialité sur les premières données.",
   },
 
   alerte: {
     id: "ALR-001",
     titre: "Signal anormal détecté",
     statut: "Analyse en cours",
-    detection: "2079-12-03T11:26:00Z",
+    detection: "2079-12-03T18:31:00Z",
     champs: [
-      { label: "Source", valeur: "Antennes grand gain, Odyssey IV", classifie: false },
-      { label: "Nature", valeur: "Émission électromagnétique périodique", classifie: false },
-      { label: "Origine", valeur: "Surface de Kepler-452c, hémisphère nord", classifie: true },
-      { label: "Fréquence", valeur: "1 420,4 MHz", classifie: true },
-      { label: "Période", valeur: "Une impulsion toutes les 4 min 12 s", classifie: true },
+      { label: "Source", valeur: "Log automatique, capteurs de l'Odyssey IV", classifie: false },
+      { label: "Nature", valeur: "Signal électromagnétique anormal", classifie: false },
+      { label: "Origine", valeur: "Vallée d'Aurelia, secteur 7", classifie: true },
+      { label: "Durée", valeur: "3 min 42 s", classifie: true },
+      { label: "Fréquence", valeur: "Non répertoriée dans les bases de données connues", classifie: true },
     ],
     note: {
-      confidentiel: "Informations sous embargo jusqu'à validation par l'agence AURORA.",
-      public: "Communiqué validé par l'agence AURORA. Prochain point presse annoncé ici.",
+      confidentiel: "Informations sous embargo jusqu'à validation par le Centre de Contrôle AURORA.",
+      public: "Communiqué validé par le Centre de Contrôle AURORA. Prochain point presse annoncé ici.",
     },
   },
 
   majs: [
-    { date: "2079-12-03T11:26:00Z", texte: "Activité inhabituelle relevée sur le canal 07 par les antennes de bord.", classifie: false },
-    { date: "2079-12-03T11:58:00Z", texte: "Seconde mesure concordante : une origine instrumentale est écartée.", classifie: true },
-    { date: "2079-12-03T13:10:00Z", texte: "Données transmises à l'agence AURORA pour analyse indépendante.", classifie: false },
+    { date: "2079-12-03T18:31:00Z", texte: "Détection automatique d'un signal électromagnétique anormal. Équipage informé.", classifie: false },
+    { date: "2079-12-03T19:46:00Z", texte: "Aucune correspondance dans les bases connues. Le Dr. Patel demande une EVA d'investigation, la commandante Ripley évalue les risques.", classifie: true },
+    { date: "2079-12-03T22:01:00Z", texte: "EVA en cours : Laurent et Wong en approche de la zone d'émission.", classifie: true },
   ],
 
-  aVenir: ["Résultats de l'analyse indépendante", "Communiqué officiel de l'agence AURORA"],
+  aVenir: ["Résultats de l'investigation sur site", "Communiqué officiel du Centre de Contrôle AURORA"],
 };
 
 (() => {

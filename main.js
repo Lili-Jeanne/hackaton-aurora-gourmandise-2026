@@ -353,7 +353,7 @@
   };
 
   // éléments du mode dégradé injectés une fois
-  const NOISE = ["Signal faible", "Flux instable", "Paquets perdus", "Retransmission…", "Signal 27 %", "Trames corrompues", "Liaison partielle"];
+  const NOISE = ["Signal faible", "Flux instable", "Paquets perdus", "Retransmission…", "Débit 10 %", "Trames corrompues", "Liaison partielle"];
   document.querySelectorAll("#contenu .label").forEach((l, i) => { l.dataset.noise = NOISE[i % NOISE.length]; });
   const frames = [...document.querySelectorAll(".shot__btn, .crew__frame")];
   frames.forEach((f) => f.insertAdjacentHTML("beforeend", '<span class="nosig" aria-hidden="true"><span>Signal perdu</span></span>'));
@@ -366,7 +366,9 @@
   log.innerHTML = '<p class="storm-log__head">Journal de transmission</p><ol></ol>';
   document.body.appendChild(log);
   const LOG = [
-    "Éruption solaire classe X détectée",
+    "Tempête solaire classe M4 détectée",
+    "Protocole COM-DEGRAD activé",
+    "Débit réduit à 10 % · mode économie de bande passante",
     "Paquet #4471 perdu · retransmission",
     "Flux de protons élevé · blindage activé",
     "Antenne grand gain : réalignement",
@@ -405,7 +407,7 @@
     const nodes = textNodes();
     stormTimers.push(setInterval(() => corrupt(nodes), 450));
     stormTimers.push(setInterval(() => {
-      document.querySelector("[data-signal]").textContent = 18 + Math.floor(Math.random() * 24);
+      document.querySelector("[data-signal]").textContent = 7 + Math.floor(Math.random() * 7);
     }, 1400));
     const tear = () => {
       root.classList.add("is-tearing");
@@ -445,8 +447,8 @@
     toggle.textContent = on ? "Rétablir la liaison" : "Simuler la tempête";
     alertState.textContent = on ? "Alerte tempête solaire" : "Liaison nominale";
     alertDetail.innerHTML = on
-      ? 'Communications Terre · Odyssey IV dégradées · Signal <span data-signal>34</span>&nbsp;%'
-      : "Communications Terre · Odyssey IV rétablies · Signal 100&nbsp;%";
+      ? 'Tempête classe M4 · COM-DEGRAD · Débit <span data-signal>10</span>&nbsp;%'
+      : "Communications Terre · Odyssey IV rétablies · Débit 100&nbsp;%";
     linkStatus.textContent = on ? "Liaison Odyssey IV instable" : "Liaison Odyssey IV active";
     try { sessionStorage.setItem("aurora-tempete", on ? "1" : "0"); } catch (e) {}
     stopStorm();

@@ -18,17 +18,19 @@ const INCIDENTS = [
     nature: "Incident technique mineur",
     titre: "Défaillance capteur thermique, module 3",
     description:
-      "Défaillance d'un capteur thermique dans le module 3. Le capteur concerné est redondant : la surveillance thermique du module reste assurée. Diagnostic en cours.",
+      "Défaillance d'un capteur thermique dans le module 3. Le capteur concerné est redondant : la surveillance thermique du module reste assurée.",
     systeme: "Contrôle thermique · module 3",
     gravite: "faible",
     impact: "Négligeable",
     estimation: "4 h",
     intervenants: "T. Wong, N. Davis",
     etapes: [
-      { etape: "detection", date: "2079-12-03T09:47:00Z", note: "Anomalie relevée par la télémétrie de bord." },
-      { etape: "diagnostic", date: "2079-12-03T09:52:00Z", note: "Capteur redondant, aucun système critique touché." },
+      { etape: "detection", date: "2079-12-03T11:01:00Z", note: "Anomalie relevée par la télémétrie de bord." },
+      { etape: "diagnostic", date: "2079-12-03T11:06:00Z", note: "Capteur redondant, aucun système critique touché." },
+      { etape: "reparation", date: "2079-12-03T11:30:00Z", note: "Intervention de T. Wong et N. Davis sur le module 3." },
+      { etape: "resolu", date: "2079-12-03T16:31:00Z", note: "Capteur réparé, confirmé dans le rapport de fin de journée." },
     ],
-    resolution: null,
+    resolution: "Capteur réparé par T. Wong et N. Davis. Surveillance thermique du module 3 nominale.",
     message: {
       texte:
         "Rien de grave, c'est un capteur redondant. Davis et moi on s'en occupe. Mais bon, 18 mois de voyage, fallait bien qu'un truc lâche un jour.",
