@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=25">
+  <link rel="stylesheet" href="style.css?v=26">
   <script>
     // mode dégradé (EVT04-C) : coupé par défaut, la tempête est passée ; ?tempete=1 ou le bouton du bandeau le relancent
     (function (d) {
@@ -125,6 +125,7 @@
             </p>
             <div class="disco__actions reveal">
               <a class="btn btn--frame" href="#disco-chrono"><span>Revivre la découverte</span></a>
+              <a class="btn btn--ghost" href="#signal">Visualiser le signal</a>
               <a class="btn btn--ghost" href="eva.html">Carte de l'EVA</a>
             </div>
           </div>
@@ -248,6 +249,83 @@
             </details>
           </div>
         </div>
+      </div>
+    </section>
+
+    <!-- visualiseur du signal (EVT09-F) -->
+    <section class="signal" id="signal" aria-labelledby="signal-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="mono label reveal">[ NOVA ] Visualiseur du signal</p>
+          <h2 class="section-title reveal" id="signal-title">Toutes les 47 secondes,<br><em>un éclat.</em></h2>
+          <p class="section-intro reveal">
+            La structure du secteur 7 émet un éclat lumineux selon un cycle régulier de 47&nbsp;secondes, accompagné d'un
+            champ électromagnétique faible mais mesurable. Ce module suit le cycle en temps réel, à partir des mesures
+            transmises par l'équipage.
+          </p>
+        </div>
+
+        <div class="viz reveal" data-signal>
+          <div class="viz__head mono">
+            <span class="live"><i aria-hidden="true"></i><span>Réception continue · secteur 7</span></span>
+            <span class="muted">UTC <b data-sig-clock>--:--:--</b></span>
+            <span class="viz__mode" data-sig-mode>Direct</span>
+          </div>
+
+          <div class="viz__body">
+            <div class="viz__emitter" data-sig-emitter aria-hidden="true">
+              <span class="viz__ring"></span><span class="viz__ring"></span><span class="viz__ring"></span>
+              <svg viewBox="0 0 120 120">
+                <circle class="viz__track" cx="60" cy="60" r="54"/>
+                <circle class="viz__count" cx="60" cy="60" r="54" pathLength="100" data-sig-ring/>
+                <polygon class="viz__glyph" points="60,22 74,50 68,96 52,96 46,50" data-sig-glyph/>
+                <path class="viz__facet" d="M60 22V96M46 50H74"/>
+              </svg>
+              <p class="viz__next mono"><b data-sig-next>--</b><span>s avant la prochaine pulsation</span></p>
+            </div>
+
+            <div class="viz__scope">
+              <canvas data-sig-canvas role="img" aria-label="Tracé en temps réel du signal : un éclat bref puis une décroissance, toutes les 47 secondes, sur deux canaux, lumière et champ électromagnétique"></canvas>
+              <div class="viz__tip mono" data-sig-tip hidden></div>
+              <p class="viz__axis mono" aria-hidden="true"><span data-sig-axis-l>−47 s</span><span>maintenant</span></p>
+            </div>
+          </div>
+
+          <dl class="viz__data" aria-live="off">
+            <div><dt class="mono">Fréquence de pulsation</dt><dd>0,0213 <small>Hz</small></dd><p class="mono muted">1 éclat / 47 s</p></div>
+            <div><dt class="mono">Fréquence d'émission</dt><dd class="viz__dd-text">Non répertoriée</dd><p class="mono muted">Analyse en cours</p></div>
+            <div class="viz__d--light"><dt class="mono">Intensité lumineuse</dt><dd><span data-sig-light>--</span> <small>%</small></dd><p class="mono muted">relative au maximum mesuré</p></div>
+            <div class="viz__d--em"><dt class="mono">Champ électromagnétique</dt><dd><span data-sig-em>--</span> <small>%</small></dd><p class="mono muted">relatif · faible mais mesurable</p></div>
+            <div><dt class="mono">Pulsations</dt><dd data-sig-pulses>--</dd><p class="mono muted">depuis la confirmation · 04.12 · 00:01 UTC</p></div>
+          </dl>
+
+          <div class="viz__ctrl mono">
+            <button class="viz__btn viz__btn--play" type="button" data-sig-play aria-pressed="false"><i aria-hidden="true"></i><span>Pause</span></button>
+            <div class="viz__group" role="group" aria-label="Relecture accélérée des derniers cycles">
+              <span class="muted">Relecture</span>
+              <button class="viz__btn" type="button" data-sig-speed="1" aria-pressed="true">×1</button>
+              <button class="viz__btn" type="button" data-sig-speed="2" aria-pressed="false">×2</button>
+              <button class="viz__btn" type="button" data-sig-speed="5" aria-pressed="false">×5</button>
+              <button class="viz__btn" type="button" data-sig-speed="10" aria-pressed="false">×10</button>
+            </div>
+            <div class="viz__group" role="group" aria-label="Fenêtre affichée">
+              <span class="muted">Fenêtre</span>
+              <button class="viz__btn" type="button" data-sig-win="1" aria-pressed="false">1 cycle</button>
+              <button class="viz__btn" type="button" data-sig-win="3" aria-pressed="true">3</button>
+              <button class="viz__btn" type="button" data-sig-win="10" aria-pressed="false">10</button>
+            </div>
+            <div class="viz__group" role="group" aria-label="Canaux affichés">
+              <button class="viz__chip viz__chip--light" type="button" data-sig-chan="light" aria-pressed="true"><i aria-hidden="true"></i>Lumière</button>
+              <button class="viz__chip viz__chip--em" type="button" data-sig-chan="em" aria-pressed="true"><i aria-hidden="true"></i>Champ EM</button>
+            </div>
+            <button class="viz__btn viz__btn--live" type="button" data-sig-live disabled>Revenir au direct</button>
+          </div>
+        </div>
+
+        <p class="viz__note mono reveal">
+          <span class="disco__nova">NOVA</span> Reconstitution à partir des mesures transmises par l'équipage (cycle, intensité,
+          champ). La forme des courbes est indicative. Aucune conclusion n'est tirée à ce stade sur la nature du phénomène.
+        </p>
       </div>
     </section>
 
@@ -615,6 +693,7 @@
           <li><a href="#odyssey">Odyssey IV</a></li>
           <li><a href="#equipage">Équipage</a></li>
           <li><a href="#decouverte">Découverte</a></li>
+          <li><a href="#signal">Visualiseur du signal</a></li>
           <li><a href="#images">Premières images</a></li>
           <li><a href="#veille">Veille signal</a></li>
           <li><a href="eva.html">EVA en direct</a></li>
@@ -651,6 +730,7 @@
   <script src="journal.js?v=18"></script>
   <script src="veille.js?v=23"></script>
   <script src="decouverte.js?v=25"></script>
+  <script src="signal.js?v=26"></script>
   <script src="main.js?v=23"></script>
 </body>
 </html>
