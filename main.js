@@ -441,7 +441,7 @@
     frames.forEach((f) => f.classList.remove("is-nosignal"));
   };
 
-  const setStorm = (on) => {
+  const setStorm = (on, save) => {
     root.classList.toggle("is-degraded", on);
     toggle.setAttribute("aria-pressed", String(on));
     toggle.textContent = on ? "Rétablir la liaison" : "Simuler la tempête";
@@ -450,12 +450,12 @@
       ? 'Tempête classe M4 · COM-DEGRAD · Débit <span data-signal>10</span>&nbsp;%'
       : "Communications Terre · Odyssey IV rétablies · Débit 100&nbsp;%";
     linkStatus.textContent = on ? "Liaison Odyssey IV instable" : "Liaison Odyssey IV active";
-    try { sessionStorage.setItem("aurora-tempete", on ? "1" : "0"); } catch (e) {}
+    if (save) try { sessionStorage.setItem("aurora-tempete", on ? "1" : "0"); } catch (e) {}
     stopStorm();
     if (on) startStorm();
     document.dispatchEvent(new Event("stormchange"));
   };
-  toggle.addEventListener("click", () => setStorm(!root.classList.contains("is-degraded")));
+  toggle.addEventListener("click", () => setStorm(!root.classList.contains("is-degraded"), true));
   setStorm(root.classList.contains("is-degraded"));
 
   // horloge utc

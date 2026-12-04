@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EVA en direct · Secteur 7 | Gourmandises Studio | Mission AURORA</title>
+  <meta name="description" content="Suivi en direct de la sortie extravéhiculaire de Laurent et Wong dans le secteur 7 de Kepler-452c : statut, fil horodaté, carte et données.">
+  <meta name="theme-color" content="#1B0102">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=19">
+  <script>
+    // la tempête est passée au moment de l'EVA : mode dégradé seulement si on l'a gardé actif ou avec ?tempete=1
+    (function (d) {
+      d.classList.add("js");
+      var q = new URLSearchParams(location.search).get("tempete"), on;
+      try { on = q ? q === "1" : sessionStorage.getItem("aurora-tempete") === "1"; } catch (e) { on = q === "1"; }
+      if (on) d.classList.add("is-degraded");
+    })(document.documentElement);
+  </script>
+</head>
+<body class="page-eva">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- bandeau d'alerte : état des communications -->
+  <div class="alert" role="status" aria-live="polite">
+    <p class="alert__msg">
+      <span class="alert__dot" aria-hidden="true"></span>
+      <b class="alert__state" data-alert-state>Liaison nominale</b>
+      <span class="alert__detail" data-alert-detail>Communications Terre · Odyssey IV rétablies · Débit 100&nbsp;%</span>
+    </p>
+    <button class="alert__toggle" type="button" aria-pressed="false" data-storm-toggle>Simuler la tempête</button>
+  </div>
+
+  <!-- header -->
+  <header class="header" id="top">
+    <a class="brand" href="index.html" aria-label="Gourmandises Studio, retour à l'accueil">
+      <img class="brand__logo" src="assets/logo-full-creme.svg" alt="" width="894" height="129">
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html#mission">Mission</a>
+      <a href="index.html#odyssey">Odyssey IV</a>
+      <a href="index.html#equipage">Équipage</a>
+      <a href="index.html#images">Images</a>
+      <a href="index.html#veille">Veille</a>
+      <a class="nav__live is-active" href="eva.html" aria-current="page"><i aria-hidden="true"></i>EVA</a>
+      <a href="index.html#journal">Journal</a>
+      <a class="nav__cta" href="index.html#contact">Contact presse</a>
+    </nav>
+
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="contenu" class="eva">
+    <!-- en-tête : statut -->
+    <section class="eva-top" aria-labelledby="eva-title">
+      <div class="container">
+        <div class="eva-top__row">
+          <div>
+            <p class="mono label" data-eva-id>[ EVA-01 ] Suivi en direct</p>
+            <h1 class="eva-top__title" id="eva-title">Secteur 7<br><em>en direct de la surface.</em></h1>
+          </div>
+          <div class="eva-status" data-eva-status>
+            <span class="eva-status__badge mono"><i aria-hidden="true"></i><span data-eva-label>EVA en cours</span></span>
+            <p class="mono muted">UTC <span data-clock>--:--:--</span> · <span data-link-status><span>Liaison Odyssey IV active</span></span></p>
+          </div>
+        </div>
+
+        <dl class="telemetry" aria-label="Télémétrie de l'EVA">
+          <div><dt class="mono">Début</dt><dd data-t="debut">--:--</dd></div>
+          <div><dt class="mono" data-t="duree-label">Durée écoulée</dt><dd data-t="duree">00:00:00</dd></div>
+          <div><dt class="mono">Distance parcourue</dt><dd><span data-t="parcouru">0</span>&nbsp;m</dd></div>
+          <div><dt class="mono">Distance au point de départ</dt><dd><span data-t="retour">0</span>&nbsp;m</dd></div>
+          <div><dt class="mono">En surface</dt><dd class="telemetry__crew" data-t="equipe">--</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- carte + fil -->
+    <section class="eva-main" aria-label="Carte et fil de l'EVA">
+      <div class="container eva-main__grid">
+        <figure class="map" aria-labelledby="map-cap">
+          <div class="map__head mono">
+            <span id="map-cap">Vallée d'Aurelia · secteur 7</span>
+            <span class="muted">Position transmise <b data-map-time>--:--</b></span>
+          </div>
+          <div class="map__frame">
+            <svg class="map__svg" viewBox="0 0 1000 640" role="img" aria-label="Carte du secteur 7 : parcours de l'équipe depuis le point de départ jusqu'à la structure" data-map></svg>
+          </div>
+          <figcaption class="map__legend mono">
+            <span><i class="lg lg--path"></i>Parcours</span>
+            <span><i class="lg lg--crew"></i>Laurent · Wong</span>
+            <span><i class="lg lg--target"></i>Structure</span>
+            <span><i class="lg lg--zone"></i>Secteur 7</span>
+          </figcaption>
+        </figure>
+
+        <div class="feed">
+          <div class="feed__head">
+            <h2 class="mono">Fil de l'EVA</h2>
+            <p class="mono muted">Heures UTC · temps de bord</p>
+          </div>
+          <ol class="feed__list" data-feed aria-live="polite"></ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- images et données -->
+    <section class="eva-media" aria-labelledby="media-title">
+      <div class="container">
+        <div class="eva-media__head">
+          <h2 class="mono" id="media-title">Images et données</h2>
+          <p class="mono muted">Ajoutées au fil des transmissions</p>
+        </div>
+        <dl class="datas" data-datas></dl>
+        <ul class="frames" data-frames></ul>
+      </div>
+    </section>
+    <noscript><div class="container"><p class="mono muted">Activez JavaScript pour suivre l'EVA en direct.</p></div></noscript>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer footer--slim">
+    <div class="footer__bar">
+      <div class="container footer__bottom">
+        <span class="mono">© 2026 Gourmandises Studio · CCA</span>
+        <a class="mono" href="index.html">← Retour au Centre de Contrôle</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="eva.js?v=19"></script>
+  <script src="main.js?v=19"></script>
+</body>
+</html>

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=18">
+  <link rel="stylesheet" href="style.css?v=19">
   <script>
     // mode dégradé (EVT04-C) actif par défaut ; ?tempete=0 ou le bouton du bandeau le coupent
     (function (d) {
@@ -45,7 +45,8 @@
       <a href="#odyssey">Odyssey IV</a>
       <a href="#equipage">Équipage</a>
       <a href="#images">Images</a>
-      <a class="nav__veille" href="#veille"><i aria-hidden="true"></i>Veille</a>
+      <a href="#veille">Veille</a>
+      <a class="nav__live" href="eva.html"><i aria-hidden="true"></i>EVA</a>
       <a href="#journal">Journal</a>
       <a href="#cellule">La cellule</a>
       <a class="nav__cta" href="#contact">Contact presse</a>
@@ -348,6 +349,12 @@
           </div>
           <ol class="majs__list" data-majs></ol>
         </div>
+
+        <a class="eva-link reveal" href="eva.html">
+          <span class="live"><i></i><span class="mono">EVA en cours · secteur 7</span></span>
+          <span class="eva-link__txt">Suivre en direct la sortie de Laurent et Wong</span>
+          <span class="eva-link__arrow mono" aria-hidden="true">→</span>
+        </a>
         <noscript><p class="mono muted">Activez JavaScript pour consulter la veille.</p></noscript>
       </div>
     </section>
@@ -462,6 +469,8 @@
           <li><a href="#odyssey">Odyssey IV</a></li>
           <li><a href="#equipage">Équipage</a></li>
           <li><a href="#images">Premières images</a></li>
+          <li><a href="#veille">Veille signal</a></li>
+          <li><a href="eva.html">EVA en direct</a></li>
           <li><a href="#journal">Journal de bord</a></li>
           <li><a href="#cellule">La cellule</a></li>
           <li><a href="#contact">Contact presse</a></li>
@@ -494,6 +503,6 @@
 
   <script src="journal.js?v=18"></script>
   <script src="veille.js?v=18"></script>
-  <script src="main.js?v=18"></script>
+  <script src="main.js?v=19"></script>
 </body>
 </html>
