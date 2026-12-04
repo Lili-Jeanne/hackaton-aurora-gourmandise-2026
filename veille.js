@@ -15,7 +15,7 @@
   Dates en UTC, format ISO : "2079-12-03T11:26:00Z"
 */
 const VEILLE = {
-  diffusion: "confidentiel", // "confidentiel" | "public"
+  diffusion: "public", // "confidentiel" | "public"
 
   intro: {
     confidentiel:

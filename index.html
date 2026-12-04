@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=23">
   <script>
     // mode dégradé (EVT04-C) : coupé par défaut, la tempête est passée ; ?tempete=1 ou le bouton du bandeau le relancent
     (function (d) {
@@ -45,7 +45,7 @@
       <a href="#odyssey">Odyssey IV</a>
       <a href="#equipage">Équipage</a>
       <a href="#images">Images</a>
-      <a href="#veille">Veille</a>
+      <a href="#decouverte">Découverte</a>
       <a href="#journal">Journal</a>
       <a href="#cellule">La cellule</a>
       <a class="nav__live" href="eva.html"><i aria-hidden="true"></i>EVA<span class="nav__more"> en direct</span></a>
@@ -85,13 +85,13 @@
         <div class="hero__bottom">
           <p class="hero__lead reveal">
             Après 18 mois de voyage, le vaisseau <strong>Odyssey IV</strong> est en orbite autour de
-            <strong>Kepler-452c</strong>, à 1 400 années-lumière de la Terre. Les premières images de la
-            surface sont imminentes. Huit milliards de témoins attendent&nbsp;: nous vous servons chaque
+            <strong>Kepler-452c</strong>, à 1 400 années-lumière de la Terre. Dans la vallée d'Aurelia, l'équipage
+            vient de confirmer une découverte scientifique majeure. Huit milliards de témoins attendent&nbsp;: nous vous servons chaque
             transmission, tout juste sortie du four.
           </p>
           <div class="hero__actions reveal">
-            <a class="btn btn--frame" href="#mission"><span>Suivre la mission</span></a>
-            <a class="btn btn--ghost" href="#equipage">Rencontrer l'équipage</a>
+            <a class="btn btn--frame" href="#decouverte"><span>La découverte</span></a>
+            <a class="btn btn--ghost" href="#mission">Suivre la mission</a>
           </div>
         </div>
       </div>
@@ -104,6 +104,152 @@
       <div class="facts__item"><dt class="mono">Vaisseau</dt><dd>340 <small>mètres</small></dd></div>
       <div class="facts__item"><dt class="mono">Voyage</dt><dd>18 <small>mois</small></dd></div>
     </dl>
+
+    <!-- découverte (protocole NOVA) -->
+    <section class="disco" id="decouverte" aria-labelledby="disco-title">
+      <div class="disco__marquee mono" aria-hidden="true">
+        <div><span>Découverte scientifique majeure</span><span>Protocole NOVA</span><span>Vallée d'Aurelia · secteur 7</span><span>Kepler-452c</span><span>Découverte scientifique majeure</span><span>Protocole NOVA</span><span>Vallée d'Aurelia · secteur 7</span><span>Kepler-452c</span></div>
+      </div>
+
+      <div class="container">
+        <div class="disco__hero">
+          <div class="disco__intro">
+            <p class="mono label reveal">[ NOVA ] Découverte confirmée</p>
+            <p class="disco__stamp mono reveal"><span class="disco__nova">NOVA</span> Notification d'Observation Vérifiée Anomale · 04.12.2079 · 00:01 UTC</p>
+            <h2 class="disco__title reveal" id="disco-title">Une structure<br><em>d'origine inconnue.</em></h2>
+            <p class="disco__lead reveal">
+              Le 3 décembre, Laurent et Wong ont atteint la source du signal détecté dans la vallée d'Aurelia&nbsp;:
+              une structure cristalline translucide de 3,2&nbsp;mètres, qui émet de la lumière selon un cycle régulier
+              de 47&nbsp;secondes et génère un champ électromagnétique faible mais mesurable. Ce n'est ni un artefact,
+              ni une erreur de mesure&nbsp;: c'est une découverte scientifique majeure.
+            </p>
+            <div class="disco__actions reveal">
+              <a class="btn btn--frame" href="#disco-chrono"><span>Revivre la découverte</span></a>
+              <a class="btn btn--ghost" href="eva.html">Carte de l'EVA</a>
+            </div>
+          </div>
+
+          <figure class="crystal reveal" aria-labelledby="crystal-cap">
+            <div class="crystal__stage" data-crystal>
+              <svg class="crystal__svg" viewBox="0 0 400 520" aria-hidden="true">
+                <defs>
+                  <linearGradient id="cr-a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F4DF" stop-opacity=".95"/><stop offset=".55" stop-color="#FFAB3B" stop-opacity=".55"/><stop offset="1" stop-color="#EE1515" stop-opacity=".25"/></linearGradient>
+                  <linearGradient id="cr-b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5F4DF" stop-opacity=".55"/><stop offset="1" stop-color="#FFAB3B" stop-opacity=".12"/></linearGradient>
+                  <radialGradient id="cr-glow"><stop offset="0" stop-color="#F5F4DF" stop-opacity=".9"/><stop offset=".35" stop-color="#FFAB3B" stop-opacity=".35"/><stop offset="1" stop-color="#EE1515" stop-opacity="0"/></radialGradient>
+                </defs>
+                <ellipse class="crystal__halo" cx="200" cy="300" rx="190" ry="210" fill="url(#cr-glow)"/>
+                <ellipse cx="200" cy="470" rx="150" ry="18" fill="#000" opacity=".45"/>
+                <g class="crystal__body">
+                  <polygon points="200,40 252,190 228,462 172,462 148,190" fill="url(#cr-a)"/>
+                  <polygon points="200,40 252,190 200,250" fill="#F5F4DF" opacity=".55"/>
+                  <polygon points="148,190 200,250 172,462" fill="url(#cr-b)"/>
+                  <polygon points="118,170 146,240 136,466 102,466 92,250" fill="url(#cr-a)" opacity=".7"/>
+                  <polygon points="282,150 314,236 302,466 268,466 258,232" fill="url(#cr-a)" opacity=".75"/>
+                  <polygon points="68,300 86,350 80,468 56,468 50,356" fill="url(#cr-a)" opacity=".5"/>
+                  <polygon points="334,270 352,326 346,468 322,468 316,324" fill="url(#cr-a)" opacity=".55"/>
+                  <polyline points="200,40 200,250 200,462" fill="none" stroke="#F5F4DF" stroke-opacity=".5"/>
+                </g>
+                <g class="crystal__dim mono">
+                  <line x1="372" y1="40" x2="372" y2="462"/><line x1="364" y1="40" x2="380" y2="40"/><line x1="364" y1="462" x2="380" y2="462"/>
+                  <text x="384" y="256">3,2 m</text>
+                </g>
+              </svg>
+              <p class="crystal__cycle mono"><span class="crystal__bar"><i data-crystal-bar></i></span>Cycle lumineux · prochaine émission dans <b data-crystal-count>47</b>&nbsp;s</p>
+            </div>
+            <figcaption class="mono muted" id="crystal-cap">Représentation schématique, d'après les mesures transmises par l'équipage. Proportions indicatives.</figcaption>
+          </figure>
+        </div>
+
+        <dl class="disco__facts reveal" aria-label="Données scientifiques">
+          <div><dt class="mono">Hauteur</dt><dd>3,2 <small>m</small></dd></div>
+          <div><dt class="mono">Cycle lumineux</dt><dd>47 <small>s</small></dd></div>
+          <div><dt class="mono">Durée du signal</dt><dd>222 <small>secondes · 3 min 42 s</small></dd></div>
+          <div><dt class="mono">Champ électromagnétique</dt><dd>Faible <small>mesurable</small></dd></div>
+          <div><dt class="mono">Localisation</dt><dd>Secteur 7 <small>vallée d'Aurelia</small></dd></div>
+        </dl>
+
+        <!-- chronologie -->
+        <div class="disco__block" id="disco-chrono">
+          <h3 class="disco__h mono reveal">Chronologie de la découverte</h3>
+          <ol class="chrono">
+            <li class="chrono__item reveal">
+              <p class="chrono__when mono"><b>03.12</b> 09:45 UTC</p>
+              <div><h4>Premier survol de la zone Alpha</h4><p>Laurent survole la vallée d'Aurelia à basse altitude et transmet les premières images&nbsp;: des formations rocheuses stratifiées, une vallée immense.</p></div>
+            </li>
+            <li class="chrono__item reveal">
+              <p class="chrono__when mono"><b>03.12</b> 18:31 UTC</p>
+              <div><h4>Un signal anormal est détecté</h4><p>Les capteurs de bord enregistrent un signal électromagnétique venu du secteur 7, d'une durée de 3&nbsp;min&nbsp;42&nbsp;s, sur une fréquence absente de toutes les bases de données connues.</p></div>
+            </li>
+            <li class="chrono__item reveal">
+              <p class="chrono__when mono"><b>03.12</b> 19:46 UTC</p>
+              <div><h4>Décision d'aller voir</h4><p>Aucune correspondance connue. Le Dr. Patel demande une EVA d'investigation, la commandante Ripley évalue les risques et donne son accord.</p></div>
+            </li>
+            <li class="chrono__item reveal">
+              <p class="chrono__when mono"><b>03.12</b> 22:01 UTC</p>
+              <div><h4>Contact visuel dans le secteur 7</h4><p>À 200&nbsp;mètres, un reflet «&nbsp;qui n'est pas rocheux&nbsp;». Laurent et Wong découvrent une formation cristalline translucide d'environ 3&nbsp;mètres, qui pulse faiblement et régulièrement. <a href="eva.html">Revoir l'EVA&nbsp;→</a></p></div>
+            </li>
+            <li class="chrono__item chrono__item--key reveal">
+              <p class="chrono__when mono"><b>04.12</b> 00:01 UTC</p>
+              <div><h4>Découverte confirmée</h4><p>Les mesures sont formelles&nbsp;: la structure émet de la lumière selon un cycle de 47&nbsp;secondes et génère le champ électromagnétique à l'origine du signal. Le protocole NOVA est activé.</p></div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- visuels -->
+        <div class="disco__block">
+          <h3 class="disco__h mono reveal">Visuels</h3>
+          <ul class="disco__visuals" data-disco-visuals></ul>
+        </div>
+
+        <!-- mises à jour -->
+        <div class="disco__block">
+          <div class="disco__h-row">
+            <h3 class="disco__h mono reveal">Mises à jour</h3>
+            <p class="mono muted">Informations vérifiées par le Centre de Contrôle AURORA</p>
+          </div>
+          <ol class="majs__list disco__majs" data-disco-majs></ol>
+        </div>
+
+        <!-- faq -->
+        <div class="disco__block disco__faq-wrap">
+          <h3 class="disco__h mono reveal">Questions du public</h3>
+          <div class="faq">
+            <details class="faq__item reveal">
+              <summary>Qu'a-t-on découvert exactement&nbsp;?</summary>
+              <p>Une structure cristalline translucide de 3,2&nbsp;mètres de haut, dans le secteur 7 de la vallée d'Aurelia. Elle émet de la lumière selon un cycle régulier de 47&nbsp;secondes et génère un champ électromagnétique faible mais mesurable. Il s'agit d'une structure d'origine inconnue&nbsp;: rien de comparable n'a jamais été observé.</p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Que sait-on de sa nature&nbsp;?</summary>
+              <p>À ce stade, c'est un phénomène naturel inexpliqué. Les scientifiques étudient plusieurs pistes, dont celle d'une anomalie géologique active, mais aucune hypothèse n'est retenue tant que les analyses ne sont pas terminées. Nous ne publierons que des faits vérifiés.</p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Le signal du 3 décembre vient-il de cette structure&nbsp;?</summary>
+              <p>Oui. Le champ électromagnétique mesuré au pied de la structure correspond au signal détecté à 18:31 UTC par les capteurs de l'Odyssey&nbsp;IV. Sa source est donc localisée.</p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>L'équipage est-il en sécurité&nbsp;?</summary>
+              <p>Oui. L'EVA s'est déroulée selon les procédures, les relevés ont été faits à distance de sécurité et sans contact avec la structure. Les six membres de l'équipage vont bien.</p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Qu'est-ce que le protocole NOVA&nbsp;?</summary>
+              <p>NOVA signifie Notification d'Observation Vérifiée Anomale. Ce protocole encadre la communication d'une découverte scientifique majeure&nbsp;: chaque information est vérifiée avant d'être rendue publique, pour éviter toute interprétation hâtive.</p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Pourra-t-on voir des images&nbsp;?</summary>
+              <p>Oui. Les images des caméras de l'équipage sont en cours de traitement et seront publiées dans cette section dès leur validation. En attendant, la <a href="eva.html">carte de l'EVA</a> retrace le parcours jusqu'à la structure.</p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Quelles sont les prochaines étapes&nbsp;?</summary>
+              <p>De nouvelles observations et l'analyse des échantillons prélevés autour de la structure. Chaque résultat validé sera ajouté aux mises à jour ci-dessus.</p>
+            </details>
+            <details class="faq__item reveal">
+              <summary>Je suis journaliste, qui contacter&nbsp;?</summary>
+              <p>La cellule de communication répond aux médias&nbsp;: <a href="#contact">contact presse</a>. Merci de vous appuyer uniquement sur les informations publiées par le Centre de Contrôle AURORA.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <!-- la mission -->
     <section class="mission" id="mission" aria-labelledby="mission-title">
@@ -468,6 +614,7 @@
           <li><a href="#mission">Mission</a></li>
           <li><a href="#odyssey">Odyssey IV</a></li>
           <li><a href="#equipage">Équipage</a></li>
+          <li><a href="#decouverte">Découverte</a></li>
           <li><a href="#images">Premières images</a></li>
           <li><a href="#veille">Veille signal</a></li>
           <li><a href="eva.html">EVA en direct</a></li>
@@ -502,7 +649,8 @@
   </footer>
 
   <script src="journal.js?v=18"></script>
-  <script src="veille.js?v=18"></script>
-  <script src="main.js?v=19"></script>
+  <script src="veille.js?v=23"></script>
+  <script src="decouverte.js?v=23"></script>
+  <script src="main.js?v=23"></script>
 </body>
 </html>
