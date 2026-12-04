@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=32">
+  <link rel="stylesheet" href="style.css?v=33">
   <script>document.documentElement.classList.add("js");</script>
 </head>
 <body class="page-crise">
@@ -61,6 +61,7 @@
         </div>
         <nav class="cr-toc mono" aria-label="Sommaire du centre de crise">
           <a href="#dementi">Démenti officiel</a>
+          <a href="#statut">Statut de l'équipage</a>
           <a href="#fil">Informations vérifiées</a>
           <a href="#dementis">Rumeurs démenties</a>
           <a href="#preuves">Preuves</a>
@@ -74,6 +75,18 @@
       <section class="cr-block cr-dementi" id="dementi" aria-labelledby="h-dementi">
         <h2 class="cr-h mono" id="h-dementi">Démenti officiel</h2>
         <article data-crise-dementi></article>
+      </section>
+
+      <section class="cr-block cr-statut" aria-label="Statut de l'équipage">
+        <div class="cs is-loading" id="statut" data-crew-status aria-labelledby="h-statut">
+          <div class="cs__head">
+            <h2 class="cs__title cr-h mono" id="h-statut">Statut de l'équipage en temps réel</h2>
+            <span class="live mono"><i aria-hidden="true"></i><span>Données de bord</span></span>
+          </div>
+          <div class="cs-summary" data-cs-summary aria-live="polite"></div>
+          <ul class="cs-list" data-cs-list><li class="cs-loading mono">Chargement du statut…</li></ul>
+          <p class="cs-note mono">Seuls le statut, le lieu à bord et l'heure du dernier contact sont publiés. Aucune donnée médicale ou personnelle.</p>
+        </div>
       </section>
 
       <section class="cr-block" id="fil" aria-labelledby="h-fil">
@@ -127,7 +140,8 @@
   </footer>
 
   <script src="factcheck.js?v=27"></script>
-  <script src="crise.js?v=1"></script>
+  <script src="crise.js?v=2"></script>
+  <script src="statut.js?v=1"></script>
   <script src="main.js?v=25"></script>
 </body>
 </html>

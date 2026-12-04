@@ -1,0 +1,73 @@
+{
+  "_aide": "Modifier ce fichier suffit à mettre à jour le module (accueil et centre de crise), sans toucher au code. statut : service | repos | eva | mission | attente. dernierContact : heure UTC au format ISO (2079-12-04T10:31:00Z). Aucune donnée médicale ou personnelle : seulement le statut, le lieu à bord et l'heure du dernier contact.",
+  "maj": "2079-12-04T10:31:00Z",
+  "message": "Les six membres de l'équipage sont en sécurité et en contact régulier avec le Centre de Contrôle.",
+  "membres": [
+    {
+      "id": "ripley",
+      "grade": "Cdt.",
+      "nom": "E. Ripley",
+      "role": "Commandante de mission",
+      "photo": "assets/equipage/statut/ripley.webp",
+      "statut": "service",
+      "lieu": "Poste de commandement",
+      "dernierContact": "2079-12-04T10:31:00Z",
+      "source": "Transmission de la Cdt. Ripley"
+    },
+    {
+      "id": "patel",
+      "grade": "Dr.",
+      "nom": "S. Patel",
+      "role": "Chef scientifique",
+      "photo": "assets/equipage/statut/patel.webp",
+      "statut": "service",
+      "lieu": "Module scientifique · analyse du signal",
+      "dernierContact": "2079-12-04T10:31:00Z",
+      "source": "Log automatique de l'Odyssey IV"
+    },
+    {
+      "id": "laurent",
+      "grade": "Lt.",
+      "nom": "A. Laurent",
+      "role": "Pilote EVA",
+      "photo": "assets/equipage/statut/laurent.webp",
+      "statut": "service",
+      "lieu": "Module scientifique",
+      "dernierContact": "2079-12-04T10:31:00Z",
+      "source": "Log automatique de l'Odyssey IV"
+    },
+    {
+      "id": "silva",
+      "grade": "Dr.",
+      "nom": "E. Silva",
+      "role": "Médecin de bord",
+      "photo": "assets/equipage/statut/silva.webp",
+      "statut": "service",
+      "lieu": "À bord de l'Odyssey IV",
+      "dernierContact": "2079-12-04T05:31:00Z",
+      "source": "Transmission de l'équipage"
+    },
+    {
+      "id": "wong",
+      "grade": "Spc.",
+      "nom": "T. Wong",
+      "role": "Ingénieur de bord",
+      "photo": "assets/equipage/statut/wong.webp",
+      "statut": "service",
+      "lieu": "À bord de l'Odyssey IV",
+      "dernierContact": "2079-12-04T03:50:00Z",
+      "source": "Démenti officiel du CCA : équipage au complet et en sécurité"
+    },
+    {
+      "id": "davis",
+      "grade": "Spc.",
+      "nom": "N. Davis",
+      "role": "Officier communications",
+      "photo": "assets/equipage/statut/davis.webp",
+      "statut": "service",
+      "lieu": "À bord de l'Odyssey IV",
+      "dernierContact": "2079-12-04T03:50:00Z",
+      "source": "Démenti officiel du CCA : équipage au complet et en sécurité"
+    }
+  ]
+}
