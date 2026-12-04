@@ -617,22 +617,14 @@ strong { font-weight: 700; color: var(--cream); }
 .nav a.nav__live::after { display: none; }
 .nav__live i { width: 6px; height: 6px; border-radius: 50%; background: var(--red); animation: pulse 1.8s ease-out infinite; }
 @media (min-width: 861px) and (max-width: 1320px) {
-  .nav__more { display: none; }
   .nav__live { padding: .55rem .7rem !important; }
   .nav { gap: clamp(.8rem, 3.2vw - 1.2rem, 2rem); }
   .nav a { white-space: nowrap; }
   .nav__cta { padding: .55rem .8rem !important; }
 }
-@media (min-width: 1001px) and (max-width: 1260px) {
-  .brand__logo { width: 165px; height: auto; }
-  .nav { gap: .85rem; }
-  .nav a { font-size: .66rem; letter-spacing: .04em; }
-}
 @media (min-width: 861px) and (max-width: 1000px) {
-  .brand__logo { width: 136px; height: auto; }
-  .nav { gap: .6rem; }
-  .nav a { font-size: .62rem; letter-spacing: .03em; }
-  .nav__live, .nav__cta { padding: .5rem .6rem !important; }
+  .brand__logo { width: 150px; height: auto; }
+  .nav a { font-size: .68rem; letter-spacing: .05em; }
 }
 
 @media (max-width: 860px) {
