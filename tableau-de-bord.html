@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tableau de bord de la mission | Gourmandises Studio | Mission AURORA</title>
+  <meta name="description" content="Tableau de bord de la mission AURORA : chiffres clés en direct, chronologie depuis l'arrivée en orbite et schéma du secteur 7.">
+  <meta name="theme-color" content="#1B0102">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=39">
+  <script>
+    // mode dégradé seulement si on l'a gardé actif ou avec ?tempete=1
+    (function (d) {
+      d.classList.add("js");
+      var q = new URLSearchParams(location.search).get("tempete"), on;
+      try { on = q ? q === "1" : sessionStorage.getItem("aurora-tempete") === "1"; } catch (e) { on = q === "1"; }
+      if (on) d.classList.add("is-degraded");
+    })(document.documentElement);
+  </script>
+</head>
+<body class="page-dash">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- bandeau d'alerte : état des communications -->
+  <div class="alert" role="status" aria-live="polite">
+    <p class="alert__msg">
+      <span class="alert__dot" aria-hidden="true"></span>
+      <b class="alert__state" data-alert-state>Liaison nominale</b>
+      <span class="alert__detail" data-alert-detail>Communications Terre · Odyssey IV rétablies · Débit 100&nbsp;%</span>
+    </p>
+    <div class="alert__actions">
+      <a class="alert__crisis" href="crise.html"><i aria-hidden="true"></i><b>Centre de crise</b><span class="alert__crisis-more"> · Infos vérifiées</span><span aria-hidden="true"> →</span></a>
+      <button class="alert__toggle" type="button" aria-pressed="false" data-storm-toggle>Simuler la tempête</button>
+    </div>
+  </div>
+
+  <!-- header -->
+  <header class="header" id="top">
+    <a class="brand" href="index.html" aria-label="Gourmandises Studio, retour à l'accueil">
+      <img class="brand__logo" src="assets/logo-full-creme.svg" alt="" width="894" height="129">
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html#mission">Mission</a>
+      <a href="index.html#odyssey">Odyssey IV</a>
+      <a href="index.html#equipage">Équipage</a>
+      <a href="index.html#images">Images</a>
+      <a href="index.html#decouverte">Découverte</a>
+      <a href="index.html#journal">Journal</a>
+      <a href="index.html#cellule">La cellule</a>
+      <a href="fact-checking.html">Vrai ou faux</a>
+      <a class="nav__live" href="eva.html"><i aria-hidden="true"></i>EVA<span class="nav__more"> en direct</span></a>
+      <a class="nav__cta" href="index.html#contact">Contact presse</a>
+    </nav>
+
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="contenu" class="dash" data-dash>
+    <section class="db-top" aria-labelledby="db-title">
+      <div class="container">
+        <div class="db-top__row">
+          <div>
+            <p class="mono label">[ CCA ] Tableau de bord</p>
+            <h1 class="db-title" id="db-title">Mission AURORA<br><em>en un coup d'œil.</em></h1>
+          </div>
+          <p class="db-clock mono"><span class="live"><i aria-hidden="true"></i><span>Données en direct</span></span><span>UTC <b data-dash-clock>--:--:--</b></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="db-kpis" aria-label="Chiffres clés">
+      <div class="container">
+        <dl class="db-kpi-grid">
+          <div class="db-kpi db-kpi--wide">
+            <dt class="mono">Temps en orbite <span>depuis la 1<sup>re</sup> transmission · 03.12 · 09:45 UTC</span></dt>
+            <dd data-k-orbit>--</dd>
+            <div class="db-progress" aria-hidden="true"><span data-k-orbit-bar></span></div>
+            <p class="mono">Couverture de la cellule : <b data-k-orbit-pct>--</b></p>
+          </div>
+          <div class="db-kpi"><dt class="mono">Distance de la Terre</dt><dd>1 400 <small>années-lumière</small></dd><p class="mono">Kepler-452c</p></div>
+          <div class="db-kpi"><dt class="mono">Voyage</dt><dd>18 <small>mois</small></dd><p class="mono">Départ en 2077</p></div>
+          <div class="db-kpi"><dt class="mono">Délai des messages</dt><dd>≈ 20 <small>min</small></dd><p class="mono">Terre ↔ Odyssey IV</p></div>
+          <div class="db-kpi"><dt class="mono">Équipage en contact</dt><dd data-k-crew>-- / 6</dd><p class="mono"><a href="crise.html#statut">Statut en temps réel</a></p></div>
+          <div class="db-kpi db-kpi--hot"><dt class="mono">Découverte majeure</dt><dd>1 <small>structure · 3,2 m</small></dd><p class="mono">Confirmée il y a <b data-k-disco>--</b></p></div>
+          <div class="db-kpi db-kpi--hot"><dt class="mono">Cycle de pulsation actuel</dt><dd><span data-k-cycle>--</span> <small>s</small></dd><p class="mono">47 s jusqu'à 10:31 UTC</p></div>
+          <div class="db-kpi db-kpi--hot"><dt class="mono">Pulsations enregistrées</dt><dd data-k-pulses>--</dd><p class="mono">depuis la confirmation</p></div>
+          <div class="db-kpi"><dt class="mono">Sorties en surface</dt><dd>1 <small>EVA</small></dd><p class="mono"><a href="eva.html">EVA-01 · secteur 7</a></p></div>
+          <div class="db-kpi"><dt class="mono">Rumeurs démenties</dt><dd data-k-rumeurs>--</dd><p class="mono"><a href="fact-checking.html">Vrai ou faux</a></p></div>
+          <div class="db-kpi"><dt class="mono">Points d'intérêt relevés</dt><dd data-k-poi>--</dd><p class="mono">secteur 7 · EVA-01</p></div>
+          <div class="db-kpi"><dt class="mono">Échantillons prélevés</dt><dd data-k-samples>--</dd><p class="mono">analyse à bord</p></div>
+          <div class="db-kpi"><dt class="mono">Incidents techniques</dt><dd>1 <small>résolu</small></dd><p class="mono"><a href="index.html#journal">Journal de bord</a></p></div>
+        </dl>
+      </div>
+    </section>
+
+    <div class="container db-main">
+      <section class="db-panel db-sector" aria-labelledby="db-sector-title">
+        <div class="db-panel__head">
+          <h2 class="mono" id="db-sector-title">Secteur 7 · points d'intérêt</h2>
+          <a class="mono" href="eva.html">Carte interactive de l'EVA →</a>
+        </div>
+        <div class="db-sector__grid">
+          <svg class="db-sector__svg" viewBox="0 0 1000 640" role="group" aria-label="Schéma du secteur 7 : parcours de l'EVA du site Delta jusqu'à la structure, avec 6 points d'intérêt numérotés" data-sector></svg>
+          <div class="db-sector__side">
+            <div class="db-sector__info" data-sector-info aria-live="polite"></div>
+            <ol class="db-sector__list" data-sector-list></ol>
+          </div>
+        </div>
+        <p class="db-legend mono"><span><i class="db-dot db-dot--observation"></i>Observation</span><span><i class="db-dot db-dot--prelevement"></i>Prélèvement</span><span><i class="db-dot db-dot--image"></i>Image</span><span><i class="db-dot db-dot--mesure"></i>Mesure</span><span><i class="db-line"></i>Parcours EVA-01</span></p>
+      </section>
+
+      <section class="db-panel db-chrono" aria-labelledby="db-chrono-title">
+        <div class="db-panel__head">
+          <h2 class="mono" id="db-chrono-title">Chronologie depuis l'arrivée en orbite</h2>
+          <p class="mono muted" data-chrono-status role="status">Heures UTC</p>
+        </div>
+        <div class="db-filters mono" role="group" aria-label="Filtrer la chronologie" data-chrono-filters></div>
+        <ol class="db-chrono__list" data-chrono></ol>
+      </section>
+
+      <section class="db-panel db-activity" aria-labelledby="db-act-title">
+        <div class="db-panel__head">
+          <h2 class="mono" id="db-act-title">Intensité de la mission</h2>
+          <p class="mono muted">Événements par tranche de 3 h</p>
+        </div>
+        <ol class="db-activity__bars" data-activity></ol>
+      </section>
+    </div>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer footer--slim">
+    <div class="footer__bar">
+      <div class="container footer__bottom">
+        <span class="mono">© 2026 Gourmandises Studio · CCA</span>
+        <a class="mono" href="index.html">← Retour au Centre de Contrôle</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="eva.js?v=22"></script>
+  <script src="factcheck.js?v=27"></script>
+  <script src="dashboard.js?v=2"></script>
+  <script src="main.js?v=25"></script>
+</body>
+</html>
