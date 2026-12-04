@@ -10,14 +10,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=19">
+  <link rel="stylesheet" href="style.css?v=20">
   <script>
-    // mode dégradé (EVT04-C) actif par défaut ; ?tempete=0 ou le bouton du bandeau le coupent
+    // mode dégradé (EVT04-C) : coupé par défaut, la tempête est passée ; ?tempete=1 ou le bouton du bandeau le relancent
     (function (d) {
       d.classList.add("js");
-      var q = new URLSearchParams(location.search).get("tempete"), off;
-      try { off = q ? q === "0" : sessionStorage.getItem("aurora-tempete") === "0"; } catch (e) { off = q === "0"; }
-      if (!off) d.classList.add("is-degraded");
+      var q = new URLSearchParams(location.search).get("tempete"), on;
+      try { on = q ? q === "1" : sessionStorage.getItem("aurora-tempete") === "1"; } catch (e) { on = q === "1"; }
+      if (on) d.classList.add("is-degraded");
     })(document.documentElement);
   </script>
 </head>
@@ -28,10 +28,10 @@
   <div class="alert" role="status" aria-live="polite">
     <p class="alert__msg">
       <span class="alert__dot" aria-hidden="true"></span>
-      <b class="alert__state" data-alert-state>Alerte tempête solaire</b>
-      <span class="alert__detail" data-alert-detail>Tempête classe M4 · COM-DEGRAD · Débit <span data-signal>10</span>&nbsp;%</span>
+      <b class="alert__state" data-alert-state>Liaison nominale</b>
+      <span class="alert__detail" data-alert-detail>Communications Terre · Odyssey IV rétablies · Débit 100&nbsp;%</span>
     </p>
-    <button class="alert__toggle" type="button" aria-pressed="true" data-storm-toggle>Rétablir la liaison</button>
+    <button class="alert__toggle" type="button" aria-pressed="false" data-storm-toggle>Simuler la tempête</button>
   </div>
 
   <!-- header -->

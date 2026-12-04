@@ -654,7 +654,7 @@ strong { font-weight: 700; color: var(--cream); }
 .eva-top__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 2rem; flex-wrap: wrap; margin-bottom: clamp(2rem, 4vw, 3rem); }
 .eva-top__title { margin: 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: clamp(2.4rem, 1.4rem + 4.4vw, 5.2rem); line-height: .95; letter-spacing: -.02em; }
 .eva-top__title em { font-style: normal; background: linear-gradient(180deg, var(--cream) 0%, var(--amber) 45%, var(--red) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.eva-status { display: flex; flex-direction: column; align-items: flex-end; gap: .8rem; }
+.eva-status { display: flex; flex-direction: column; align-items: flex-start; gap: .8rem; }
 .eva-status p { margin: 0; }
 .eva-status__badge {
   display: inline-flex; align-items: center; gap: .8rem; padding: .8rem 1.1rem;
@@ -783,7 +783,6 @@ strong { font-weight: 700; color: var(--cream); }
   .data:nth-child(n+3) { border-top: 1px solid var(--line); }
 }
 @media (max-width: 560px) {
-  .eva-status { align-items: flex-start; }
   .frames { grid-template-columns: 1fr; }
   .datas { grid-template-columns: 1fr; }
   .data + .data { border-left: 0; border-top: 1px solid var(--line); }
