@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Décodeur du signal | Gourmandises Studio | Mission AURORA</title>
+  <meta name="description" content="Décodez pas à pas la séquence répétée détectée dans le signal du secteur 7 depuis le passage du cycle de 47 à 4,7 secondes. Hypothèses présentées selon le protocole NOVA.">
+  <meta name="theme-color" content="#1B0102">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=45">
+  <script>
+    // mode dégradé seulement si on l'a gardé actif ou avec ?tempete=1
+    (function (d) {
+      d.classList.add("js");
+      var q = new URLSearchParams(location.search).get("tempete"), on;
+      try { on = q ? q === "1" : sessionStorage.getItem("aurora-tempete") === "1"; } catch (e) { on = q === "1"; }
+      if (on) d.classList.add("is-degraded");
+    })(document.documentElement);
+  </script>
+</head>
+<body class="page-dash page-dc">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- bandeau d'alerte : état des communications -->
+  <div class="alert" role="status" aria-live="polite">
+    <p class="alert__msg">
+      <span class="alert__dot" aria-hidden="true"></span>
+      <b class="alert__state" data-alert-state>Liaison nominale</b>
+      <span class="alert__detail" data-alert-detail>Communications Terre · Odyssey IV rétablies · Débit 100&nbsp;%</span>
+    </p>
+    <div class="alert__actions">
+      <a class="alert__crisis" href="crise.html"><i aria-hidden="true"></i><b>Centre de crise</b><span class="alert__crisis-more"> · Infos vérifiées</span><span aria-hidden="true"> →</span></a>
+      <button class="alert__toggle" type="button" aria-pressed="false" data-storm-toggle>Simuler la tempête</button>
+    </div>
+  </div>
+
+  <!-- header -->
+  <header class="header" id="top">
+    <a class="brand" href="index.html" aria-label="Gourmandises Studio, retour à l'accueil">
+      <img class="brand__logo" src="assets/logo-full-creme.svg" alt="" width="894" height="129">
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html#decouverte">Découverte</a>
+      <a href="index.html#equipage">Équipage</a>
+      <a href="tableau-de-bord.html">Tableau de bord</a>
+      <a href="fact-checking.html">Vrai ou faux</a>
+      <a class="nav__live" href="eva.html"><i aria-hidden="true"></i>EVA<span class="nav__more"> en direct</span></a>
+      <a class="nav__cta" href="index.html#contact">Contact presse</a>
+    </nav>
+
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="contenu" class="dc" data-dc>
+    <section class="db-top dc-top" aria-labelledby="dc-title">
+      <div class="container">
+        <div class="db-top__row">
+          <div>
+            <p class="mono label">[ NOVA ] Décodeur du signal</p>
+            <h1 class="db-title" id="dc-title">Une séquence<br><em>qui se répète.</em></h1>
+            <p class="dc-intro">Le 4&nbsp;décembre à 10:31&nbsp;UTC, le cycle de la structure du secteur 7 est passé de 47 à 4,7&nbsp;secondes, avec un champ électromagnétique dix fois plus intense. Dans ce nouveau rythme, une séquence revient à l'identique. Suivez les quatre étapes pour la mettre en forme, puis lisez les hypothèses.</p>
+          </div>
+          <div class="dc-live mono" data-dc-live aria-live="off">
+            <p class="dc-live__head"><span class="live"><i aria-hidden="true"></i><span>Réception · secteur 7</span></span></p>
+            <p class="dc-live__strip" data-dc-strip aria-hidden="true"></p>
+            <p class="dc-live__meta"><span data-dc-live-seq>Séquence --</span> · <span data-dc-live-row>éclat --/11</span></p>
+          </div>
+        </div>
+
+        <ol class="dc-steps mono" aria-label="Étapes du décodage">
+          <li class="is-current" data-dc-nav="1"><a href="#etape-1"><b>01</b> Le signal</a></li>
+          <li data-dc-nav="2"><a href="#etape-2"><b>02</b> La répétition</a></li>
+          <li data-dc-nav="3"><a href="#etape-3"><b>03</b> La mise en forme</a></li>
+          <li data-dc-nav="4"><a href="#etape-4"><b>04</b> La lecture</a></li>
+        </ol>
+        <div class="dc-progress" aria-hidden="true"><i data-dc-bar></i></div>
+        <p class="dc-progress__txt mono"><span data-dc-pct>0</span>&nbsp;% décodé · <button class="dc-link" type="button" data-dc-reset>Recommencer</button></p>
+      </div>
+    </section>
+
+    <div class="container dc-body">
+      <!-- étape 1 -->
+      <section class="dc-step is-open" id="etape-1" data-dc-step="1" aria-labelledby="dc-s1">
+        <header class="dc-step__head">
+          <p class="mono dc-step__n">Étape 01</p>
+          <h2 id="dc-s1">Le signal brut&nbsp;: <em>de 47 à 4,7&nbsp;s</em></h2>
+          <p>Trois minutes de réception autour de 10:31&nbsp;UTC. Avant, un éclat toutes les 47&nbsp;secondes&nbsp;; après, dix fois plus vite et dix fois plus fort.</p>
+        </header>
+        <figure class="dc-fig">
+          <svg class="dc-wave" viewBox="0 0 800 220" role="img" aria-labelledby="dc-wave-t" data-dc-wave>
+            <title id="dc-wave-t">Champ électromagnétique de 10:29 à 10:32 UTC : trois éclats faibles espacés de 47 secondes, puis à partir de 10:31 des éclats dix fois plus intenses toutes les 4,7 secondes.</title>
+          </svg>
+          <figcaption class="mono muted">Champ électromagnétique, échelle relative. Reconstitution d'après les mesures transmises par l'équipage.</figcaption>
+        </figure>
+        <div class="dc-zoom" data-dc-zoom hidden>
+          <p class="mono dc-zoom__t">Zoom sur un éclat de 4,7&nbsp;s · 13 sous-impulsions</p>
+          <svg class="dc-sub" viewBox="0 0 650 130" role="img" aria-label="Un éclat agrandi : treize sous-impulsions, courtes ou longues." data-dc-sub></svg>
+          <p class="dc-zoom__bits mono" data-dc-bits></p>
+          <p class="dc-hyp"><span class="disco__nova">Hypothèse</span> Chaque éclat contient 13 sous-impulsions de deux durées. On les note <b>0</b> (courte) et <b>1</b> (longue). C'est un choix de lecture, pas une mesure.</p>
+        </div>
+        <div class="dc-actions">
+          <button class="btn btn--frame" type="button" data-dc-do="zoom"><span>Zoomer sur un éclat</span></button>
+          <button class="btn btn--ghost" type="button" data-dc-next="2" hidden>Étape suivante →</button>
+        </div>
+      </section>
+
+      <!-- étape 2 -->
+      <section class="dc-step" id="etape-2" data-dc-step="2" aria-labelledby="dc-s2">
+        <header class="dc-step__head">
+          <p class="mono dc-step__n">Étape 02</p>
+          <h2 id="dc-s2">Repérer <em>la répétition</em></h2>
+          <p>Voici les sous-impulsions de 33 éclats consécutifs, mises bout à bout (429 valeurs). À l'œil, difficile d'y voir clair. L'autocorrélation compare la suite avec elle-même, décalée d'un cran, puis de deux, etc.&nbsp;: un pic signale une répétition.</p>
+        </header>
+        <div class="dc-stream" data-dc-stream aria-label="Suite de 429 valeurs binaires" role="img"></div>
+        <figure class="dc-fig" data-dc-corr-fig hidden>
+          <svg class="dc-corr" viewBox="0 0 800 200" role="img" aria-label="Autocorrélation de la suite pour des décalages de 1 à 160 : pic principal à 143, pics aux multiples de 13." data-dc-corr></svg>
+          <figcaption class="mono muted" data-dc-corr-cap>Ressemblance de la suite avec elle-même selon le décalage.</figcaption>
+        </figure>
+        <p class="dc-result mono" data-dc-corr-res hidden></p>
+        <div class="dc-actions">
+          <button class="btn btn--frame" type="button" data-dc-do="corr"><span>Lancer l'autocorrélation</span></button>
+          <button class="btn btn--ghost" type="button" data-dc-next="3" hidden>Étape suivante →</button>
+        </div>
+        <p class="dc-lock mono" aria-hidden="true">Terminez l'étape 01 pour continuer.</p>
+      </section>
+
+      <!-- étape 3 -->
+      <section class="dc-step" id="etape-3" data-dc-step="3" aria-labelledby="dc-s3">
+        <header class="dc-step__head">
+          <p class="mono dc-step__n">Étape 03</p>
+          <h2 id="dc-s3">Mettre <em>en forme</em></h2>
+          <p>La séquence fait 143 valeurs. Et si c'était une image&nbsp;? Rangez-les en lignes&nbsp;: choisissez la largeur jusqu'à ce qu'une forme apparaisse.</p>
+        </header>
+        <div class="dc-shape">
+          <div class="dc-shape__ctrl">
+            <label class="mono" for="dc-width">Largeur&nbsp;: <b data-dc-wval>8</b> colonnes</label>
+            <input type="range" id="dc-width" min="5" max="24" value="8" step="1" data-dc-width>
+            <p class="mono muted" data-dc-wtxt></p>
+            <button class="dc-link" type="button" data-dc-hint>Besoin d'un indice&nbsp;?</button>
+            <p class="dc-hint" data-dc-hint-txt hidden></p>
+          </div>
+          <div class="dc-grid-wrap"><div class="dc-grid" data-dc-grid role="img" aria-label="Les 143 valeurs rangées en lignes"></div></div>
+        </div>
+        <div class="dc-actions">
+          <button class="btn btn--ghost" type="button" data-dc-next="4" hidden>Étape suivante →</button>
+        </div>
+        <p class="dc-lock mono" aria-hidden="true">Terminez l'étape 02 pour continuer.</p>
+      </section>
+
+      <!-- étape 4 -->
+      <section class="dc-step" id="etape-4" data-dc-step="4" aria-labelledby="dc-s4">
+        <header class="dc-step__head">
+          <p class="mono dc-step__n">Étape 04</p>
+          <h2 id="dc-s4">Lire <em>sans conclure</em></h2>
+          <p>Une fois rangée sur 13 colonnes, la séquence dessine une figure. Voici ce qu'on y voit, et ce que cela pourrait vouloir dire.</p>
+        </header>
+        <div class="dc-read">
+          <figure class="dc-read__fig">
+            <div class="dc-grid dc-grid--big" data-dc-final role="img" aria-label="Figure de 13 colonnes sur 11 lignes : une forme verticale à gauche, six points en deux rangées de trois à droite, une ligne continue en bas."></div>
+            <ol class="dc-obs" data-dc-obs>
+              <li data-obs="1"><b class="mono">A</b> Une forme verticale, étroite aux extrémités, plus large au centre.</li>
+              <li data-obs="2"><b class="mono">B</b> Six points, en deux rangées de trois.</li>
+              <li data-obs="3"><b class="mono">C</b> Une ligne continue sur toute la largeur, en bas.</li>
+            </ol>
+          </figure>
+          <div class="dc-read__side">
+            <button class="btn btn--frame" type="button" data-dc-do="obs"><span>Observation suivante</span></button>
+            <div class="dc-hyps" data-dc-hyps hidden>
+              <h3 class="mono">Trois hypothèses, aucune vérifiée</h3>
+              <article class="dc-hypc">
+                <p class="mono dc-hypc__tag">H1 · Non vérifiée</p>
+                <h4>Un phénomène physique périodique</h4>
+                <p><b>Pour&nbsp;:</b> la structure est une anomalie géologique active aux cycles très stables.</p>
+                <p><b>Contre&nbsp;:</b> aucun phénomène naturel connu ne produit une figure aussi régulière.</p>
+              </article>
+              <article class="dc-hypc">
+                <p class="mono dc-hypc__tag">H2 · Non vérifiée</p>
+                <h4>Un écho de l'Odyssey&nbsp;IV</h4>
+                <p><b>Pour&nbsp;:</b> le changement de cycle survient pendant les opérations de l'équipage autour du secteur&nbsp;7.</p>
+                <p><b>À vérifier&nbsp;:</b> comparer la séquence avec le journal des émissions du vaisseau.</p>
+              </article>
+              <article class="dc-hypc">
+                <p class="mono dc-hypc__tag">H3 · Non vérifiée</p>
+                <h4>Une séquence émise par la structure elle-même</h4>
+                <p><b>Pour&nbsp;:</b> la figure est cohérente une fois mise en forme.</p>
+                <p><b>Contre&nbsp;:</b> la lecture en 13 colonnes et l'interprétation de la figure sont des choix humains. Notre cerveau voit facilement des formes là où il n'y en a pas (paréidolie).</p>
+              </article>
+            </div>
+          </div>
+        </div>
+        <div class="dc-final" data-dc-final-msg hidden>
+          <p class="mono dc-final__stamp">Décodage terminé · 143 valeurs · 11 lignes × 13 colonnes</p>
+          <p class="dc-final__msg" data-dc-type></p>
+          <div class="dc-actions">
+            <a class="btn btn--frame" href="index.html#signal"><span>Suivre le signal en direct</span></a>
+            <a class="btn btn--ghost" href="fact-checking.html">Vrai ou faux&nbsp;?</a>
+          </div>
+        </div>
+        <p class="dc-lock mono" aria-hidden="true">Terminez l'étape 03 pour continuer.</p>
+      </section>
+
+      <aside class="dc-nova">
+        <p><span class="disco__nova">NOVA</span> <b>Outil de médiation du CCA.</b> Le cycle de 4,7&nbsp;secondes, le champ multiplié par dix et la présence d'une séquence répétée viennent des transmissions de la mission. Le découpage en sous-impulsions, la mise en image et les lectures proposées sont une reconstitution pédagogique&nbsp;: ce ne sont pas les résultats de l'équipe scientifique, qui seront publiés dès leur validation. Aucune conclusion n'est tirée à ce stade sur la nature du phénomène.</p>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer footer--slim">
+    <div class="footer__bar">
+      <div class="container footer__bottom">
+        <span class="mono">© 2026 Gourmandises Studio · CCA</span>
+        <a class="mono" href="index.html">← Retour au Centre de Contrôle</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="decodeur.js?v=3"></script>
+  <script src="main.js?v=25"></script>
+</body>
+</html>

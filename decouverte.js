@@ -13,9 +13,11 @@
   Dates en UTC, format ISO : "2079-12-04T00:01:00Z"
 */
 const DECOUVERTE = {
-  cycle: 47, // secondes, cycle lumineux mesuré
+  cycle: 47,      // secondes, premier cycle lumineux mesuré (schéma)
+  cycleActuel: 4.7, // secondes, cycle en cours (compte à rebours de la structure) depuis le 04.12 · 10:31 UTC
 
   majs: [
+    { date: "2079-12-04T10:31:00Z", texte: "Le cycle lumineux passe de 47 à 4,7 secondes et le champ électromagnétique est multiplié par dix. Une séquence répétée est repérée dans le signal : analyse en cours, aucune conclusion à ce stade." },
     { date: "2079-12-04T00:01:00Z", texte: "Découverte confirmée : la structure du secteur 7 est la source du signal détecté le 3 décembre. Activation du protocole NOVA." },
     { date: "2079-12-03T22:26:00Z", texte: "Premières mesures transmises par l'équipage : hauteur 3,2 m, cycle lumineux de 47 secondes, champ électromagnétique faible mais mesurable." },
   ],
@@ -86,18 +88,18 @@ const DECOUVERTE = {
   const stage = document.querySelector("[data-crystal]");
   const count = document.querySelector("[data-crystal-count]");
   const bar = document.querySelector("[data-crystal-bar]");
-  const C = DECOUVERTE.cycle * 1000;
+  const C = (DECOUVERTE.cycleActuel || DECOUVERTE.cycle) * 1000, CS = DECOUVERTE.cycle * 1000;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const nowLine = document.querySelector("[data-chart-now]");
   const dot = document.querySelector("[data-chart-dot]");
-  const t0 = performance.now() - C + 1500; // première émission peu après l'arrivée
+  const t0 = performance.now() - C + 800; // première émission peu après l'arrivée
   let prev = 0;
   const tick = () => {
     const t = (performance.now() - t0) % C;
-    count.textContent = Math.ceil((C - t) / 1000);
+    count.textContent = C < 10000 ? ((C - t) / 1000).toFixed(1).replace(".", ",") : Math.ceil((C - t) / 1000);
     bar.style.transform = `scaleX(${t / C})`;
     if (nowLine) {
-      const sec = t / 1000, px = 34 + (sec / DECOUVERTE.cycle) * (400 - 46);
+      const sec = ((performance.now() - t0) % CS) / 1000, px = 34 + (sec / DECOUVERTE.cycle) * (400 - 46);
       nowLine.setAttribute("x1", px); nowLine.setAttribute("x2", px);
       dot.setAttribute("cx", px); dot.setAttribute("cy", 18 + (1 - intensity(sec)) * (240 - 52));
     }

@@ -35,7 +35,7 @@ const DASHBOARD = {
     { date: "2079-12-04T03:31:00Z", type: "crise", titre: "Crise médiatique, vidéo truquée", texte: "Rumeur reprise par 4 chaînes TV, vidéo truquée, appels au standard +2000 %.", lien: "crise.html" },
     { date: "2079-12-04T03:50:00Z", type: "information", titre: "Démenti officiel du CCA", texte: "Démenti point par point et ouverture du centre de crise.", lien: "crise.html#dementi" },
     { date: "2079-12-04T05:31:00Z", type: "information", titre: "Accalmie", texte: "Les familles de l'équipage ont été rassurées.", lien: "crise.html#statut" },
-    { date: "2079-12-04T10:31:00Z", type: "alerte", titre: "La structure modifie son cycle", texte: "Pulsation toutes les 4,7 s au lieu de 47 s, champ électromagnétique dix fois plus intense. Analyse en cours." },
+    { date: "2079-12-04T10:31:00Z", type: "alerte", titre: "La structure modifie son cycle", texte: "Pulsation toutes les 4,7 s au lieu de 47 s, champ électromagnétique dix fois plus intense. Une séquence répétée est repérée, analyse en cours.", lien: "decodeur.html" },
   ],
 };
 

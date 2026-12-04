@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=40">
+  <link rel="stylesheet" href="style.css?v=45">
   <script>
     // mode dégradé (EVT04-C) : coupé par défaut, la tempête est passée ; ?tempete=1 ou le bouton du bandeau le relancent
     (function (d) {
@@ -126,6 +126,7 @@
             <div class="disco__actions reveal">
               <a class="btn btn--frame" href="#disco-chrono"><span>Revivre la découverte</span></a>
               <a class="btn btn--ghost" href="#signal">Visualiser le signal</a>
+              <a class="btn btn--ghost" href="decodeur.html">Décoder la séquence</a>
               <a class="btn btn--ghost" href="eva.html">Carte de l'EVA</a>
             </div>
           </div>
@@ -155,7 +156,7 @@
                   <text x="384" y="256">3,2 m</text>
                 </g>
               </svg>
-              <p class="crystal__cycle mono"><span class="crystal__bar"><i data-crystal-bar></i></span>Cycle lumineux · prochaine émission dans <b data-crystal-count>47</b>&nbsp;s</p>
+              <p class="crystal__cycle mono"><span class="crystal__bar"><i data-crystal-bar></i></span>Cycle lumineux · prochaine émission dans <b data-crystal-count>4,7</b>&nbsp;s</p>
             </div>
             <figcaption class="mono muted" id="crystal-cap">Représentation schématique, d'après les mesures transmises par l'équipage. Proportions indicatives.</figcaption>
           </figure>
@@ -163,9 +164,9 @@
 
         <dl class="disco__facts reveal" aria-label="Données scientifiques">
           <div><dt class="mono">Hauteur</dt><dd>3,2 <small>m</small></dd></div>
-          <div><dt class="mono">Cycle lumineux</dt><dd>47 <small>s</small></dd></div>
+          <div><dt class="mono">Cycle lumineux</dt><dd>4,7 <small>s · 47 s jusqu'à 10:31 UTC</small></dd></div>
           <div><dt class="mono">Durée du signal</dt><dd>222 <small>secondes · 3 min 42 s</small></dd></div>
-          <div><dt class="mono">Champ électromagnétique</dt><dd>Faible <small>mesurable</small></dd></div>
+          <div><dt class="mono">Champ électromagnétique</dt><dd>×10 <small>depuis le 04.12 · 10:31 UTC</small></dd></div>
           <div><dt class="mono">Localisation</dt><dd>Secteur 7 <small>vallée d'Aurelia</small></dd></div>
         </dl>
 
@@ -217,7 +218,7 @@
           <div class="faq">
             <details class="faq__item reveal">
               <summary>Qu'a-t-on découvert exactement&nbsp;?</summary>
-              <p>Une structure cristalline translucide de 3,2&nbsp;mètres de haut, dans le secteur 7 de la vallée d'Aurelia. Elle émet de la lumière selon un cycle régulier de 47&nbsp;secondes et génère un champ électromagnétique faible mais mesurable. Il s'agit d'une structure d'origine inconnue&nbsp;: rien de comparable n'a jamais été observé.</p>
+              <p>Une structure cristalline translucide de 3,2&nbsp;mètres de haut, dans le secteur 7 de la vallée d'Aurelia. Elle émet de la lumière selon un cycle régulier de 47&nbsp;secondes et génère un champ électromagnétique faible mais mesurable. Il s'agit d'une structure d'origine inconnue&nbsp;: rien de comparable n'a jamais été observé. Depuis le 4&nbsp;décembre à 10:31&nbsp;UTC, le cycle s'est accéléré à 4,7&nbsp;secondes et le champ a été multiplié par dix.</p>
             </details>
             <details class="faq__item reveal">
               <summary>Que sait-on de sa nature&nbsp;?</summary>
@@ -257,11 +258,12 @@
       <div class="container">
         <div class="section-head">
           <p class="mono label reveal">[ NOVA ] Visualiseur du signal</p>
-          <h2 class="section-title reveal" id="signal-title">Toutes les 47 secondes,<br><em>un éclat.</em></h2>
+          <h2 class="section-title reveal" id="signal-title">Toutes les 4,7 secondes,<br><em>un éclat.</em></h2>
           <p class="section-intro reveal">
-            La structure du secteur 7 émet un éclat lumineux selon un cycle régulier de 47&nbsp;secondes, accompagné d'un
-            champ électromagnétique faible mais mesurable. Ce module suit le cycle en temps réel, à partir des mesures
-            transmises par l'équipage.
+            Pendant dix heures, la structure du secteur 7 a émis un éclat toutes les 47&nbsp;secondes. Depuis le
+            4&nbsp;décembre à 10:31&nbsp;UTC, le cycle est dix fois plus rapide (4,7&nbsp;s) et le champ électromagnétique
+            dix fois plus intense. Ce module suit le cycle en temps réel, à partir des mesures transmises par l'équipage.
+            <a href="decodeur.html">Une séquence répétée y a été repérée&nbsp;: essayez le décodeur.</a>
           </p>
         </div>
 
@@ -285,17 +287,17 @@
             </div>
 
             <div class="viz__scope">
-              <canvas data-sig-canvas role="img" aria-label="Tracé en temps réel du signal : un éclat bref puis une décroissance, toutes les 47 secondes, sur deux canaux, lumière et champ électromagnétique"></canvas>
+              <canvas data-sig-canvas role="img" aria-label="Tracé en temps réel du signal : un éclat bref puis une décroissance, toutes les 4,7 secondes depuis 10:31 UTC (47 secondes auparavant), sur deux canaux, lumière et champ électromagnétique"></canvas>
               <div class="viz__tip mono" data-sig-tip hidden></div>
-              <p class="viz__axis mono" aria-hidden="true"><span data-sig-axis-l>−47 s</span><span>maintenant</span></p>
+              <p class="viz__axis mono" aria-hidden="true"><span data-sig-axis-l>−14,1 s</span><span>maintenant</span></p>
             </div>
           </div>
 
           <dl class="viz__data" aria-live="off">
-            <div><dt class="mono">Fréquence de pulsation</dt><dd>0,0213 <small>Hz</small></dd><p class="mono muted">1 éclat / 47 s</p></div>
+            <div><dt class="mono">Fréquence de pulsation</dt><dd><span data-sig-freq>0,213</span> <small>Hz</small></dd><p class="mono muted" data-sig-freq-txt>1 éclat / 4,7 s</p></div>
             <div><dt class="mono">Fréquence d'émission</dt><dd class="viz__dd-text">Non répertoriée</dd><p class="mono muted">Analyse en cours</p></div>
             <div class="viz__d--light"><dt class="mono">Intensité lumineuse</dt><dd><span data-sig-light>--</span> <small>%</small></dd><p class="mono muted">relative au maximum mesuré</p></div>
-            <div class="viz__d--em"><dt class="mono">Champ électromagnétique</dt><dd><span data-sig-em>--</span> <small>%</small></dd><p class="mono muted">relatif · faible mais mesurable</p></div>
+            <div class="viz__d--em"><dt class="mono">Champ électromagnétique</dt><dd><span data-sig-em>--</span> <small>%</small></dd><p class="mono muted" data-sig-em-txt>×10 depuis le changement de cycle</p></div>
             <div><dt class="mono">Pulsations</dt><dd data-sig-pulses>--</dd><p class="mono muted">depuis la confirmation · 04.12 · 00:01 UTC</p></div>
           </dl>
 
@@ -705,6 +707,7 @@
           <li><a href="#equipage">Équipage</a></li>
           <li><a href="#decouverte">Découverte</a></li>
           <li><a href="#signal">Visualiseur du signal</a></li>
+          <li><a href="decodeur.html">Décodeur du signal</a></li>
           <li><a href="#images">Premières images</a></li>
           <li><a href="#veille">Veille signal</a></li>
           <li><a href="eva.html">EVA en direct</a></li>
@@ -743,9 +746,9 @@
 
   <script src="journal.js?v=18"></script>
   <script src="veille.js?v=23"></script>
-  <script src="decouverte.js?v=25"></script>
+  <script src="decouverte.js?v=26"></script>
   <script src="statut.js?v=1"></script>
-  <script src="signal.js?v=26"></script>
+  <script src="signal.js?v=27"></script>
   <script src="main.js?v=25"></script>
 </body>
 </html>
