@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=29">
+  <link rel="stylesheet" href="style.css?v=32">
   <script>
     // mode dégradé (EVT04-C) : coupé par défaut, la tempête est passée ; ?tempete=1 ou le bouton du bandeau le relancent
     (function (d) {
@@ -31,7 +31,10 @@
       <b class="alert__state" data-alert-state>Liaison nominale</b>
       <span class="alert__detail" data-alert-detail>Communications Terre · Odyssey IV rétablies · Débit 100&nbsp;%</span>
     </p>
-    <button class="alert__toggle" type="button" aria-pressed="false" data-storm-toggle>Simuler la tempête</button>
+    <div class="alert__actions">
+      <a class="alert__crisis" href="crise.html"><i aria-hidden="true"></i><b>Centre de crise</b><span class="alert__crisis-more"> · Infos vérifiées</span><span aria-hidden="true"> →</span></a>
+      <button class="alert__toggle" type="button" aria-pressed="false" data-storm-toggle>Simuler la tempête</button>
+    </div>
   </div>
 
   <!-- header -->
@@ -699,6 +702,7 @@
           <li><a href="#veille">Veille signal</a></li>
           <li><a href="eva.html">EVA en direct</a></li>
           <li><a href="#journal">Journal de bord</a></li>
+          <li><a href="crise.html">Centre de crise</a></li>
           <li><a href="fact-checking.html">Vrai ou faux</a></li>
           <li><a href="#cellule">La cellule</a></li>
           <li><a href="#contact">Contact presse</a></li>
@@ -733,6 +737,6 @@
   <script src="veille.js?v=23"></script>
   <script src="decouverte.js?v=25"></script>
   <script src="signal.js?v=26"></script>
-  <script src="main.js?v=24"></script>
+  <script src="main.js?v=25"></script>
 </body>
 </html>

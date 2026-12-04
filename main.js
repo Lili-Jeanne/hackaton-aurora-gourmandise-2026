@@ -455,8 +455,10 @@
     if (on) startStorm();
     document.dispatchEvent(new Event("stormchange"));
   };
-  toggle.addEventListener("click", () => setStorm(!root.classList.contains("is-degraded"), true));
-  setStorm(root.classList.contains("is-degraded"));
+  if (toggle) { // pas de simulation de tempête sur les pages sans bouton (centre de crise)
+    toggle.addEventListener("click", () => setStorm(!root.classList.contains("is-degraded"), true));
+    setStorm(root.classList.contains("is-degraded"));
+  }
 
   // horloge utc
   const clock = document.querySelector("[data-clock]");

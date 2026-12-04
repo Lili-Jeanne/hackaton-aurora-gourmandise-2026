@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centre de crise · Informations vérifiées | Gourmandises Studio | Mission AURORA</title>
+  <meta name="description" content="Centre de crise du Centre de Contrôle AURORA : démenti officiel, informations vérifiées et horodatées, preuves, FAQ et vidéo de l'équipage.">
+  <meta name="theme-color" content="#1B0102">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=32">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="page-crise">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- bandeau d'alerte : état des communications -->
+  <div class="alert" role="status" aria-live="polite">
+    <p class="alert__msg">
+      <span class="alert__dot" aria-hidden="true"></span>
+      <b class="alert__state" data-alert-state>Liaison nominale</b>
+      <span class="alert__detail" data-alert-detail>Communications Terre · Odyssey IV rétablies · Débit 100&nbsp;%</span>
+    </p>
+  </div>
+
+  <!-- header -->
+  <header class="header" id="top">
+    <a class="brand" href="index.html" aria-label="Gourmandises Studio, retour à l'accueil">
+      <img class="brand__logo" src="assets/logo-full-creme.svg" alt="" width="894" height="129">
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html#mission">Mission</a>
+      <a href="index.html#odyssey">Odyssey IV</a>
+      <a href="index.html#equipage">Équipage</a>
+      <a href="index.html#images">Images</a>
+      <a href="index.html#decouverte">Découverte</a>
+      <a href="index.html#journal">Journal</a>
+      <a href="index.html#cellule">La cellule</a>
+      <a href="fact-checking.html">Vrai ou faux</a>
+      <a class="nav__live" href="eva.html"><i aria-hidden="true"></i>EVA<span class="nav__more"> en direct</span></a>
+      <a class="nav__cta" href="index.html#contact">Contact presse</a>
+    </nav>
+
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="contenu" class="crise" data-crise>
+    <section class="cr-top" aria-labelledby="cr-title">
+      <div class="container">
+        <p class="cr-kicker mono">Centre de Contrôle AURORA · Informations officielles</p>
+        <h1 class="cr-title" id="cr-title">Centre de crise</h1>
+        <div class="cr-status" role="status">
+          <p class="cr-status__state"><i aria-hidden="true"></i><span data-crise-etat>--</span></p>
+          <p class="cr-status__txt" data-crise-etat-txt></p>
+          <p class="cr-meta mono">Dernière mise à jour : <span data-crise-maj>--</span></p>
+        </div>
+        <nav class="cr-toc mono" aria-label="Sommaire du centre de crise">
+          <a href="#dementi">Démenti officiel</a>
+          <a href="#fil">Informations vérifiées</a>
+          <a href="#dementis">Rumeurs démenties</a>
+          <a href="#preuves">Preuves</a>
+          <a href="#video">Vidéo de l'équipage</a>
+          <a href="#faq">Questions fréquentes</a>
+        </nav>
+      </div>
+    </section>
+
+    <div class="container cr-grid">
+      <section class="cr-block cr-dementi" id="dementi" aria-labelledby="h-dementi">
+        <h2 class="cr-h mono" id="h-dementi">Démenti officiel</h2>
+        <article data-crise-dementi></article>
+      </section>
+
+      <section class="cr-block" id="fil" aria-labelledby="h-fil">
+        <h2 class="cr-h mono" id="h-fil">Informations vérifiées <span>Heures UTC · la plus récente en premier</span></h2>
+        <ol class="cr-fil-list" data-crise-fil></ol>
+      </section>
+
+      <section class="cr-block" id="dementis" aria-labelledby="h-fc">
+        <h2 class="cr-h mono" id="h-fc">Rumeurs démenties <a href="fact-checking.html">Toutes les vérifications →</a></h2>
+        <ul class="cr-fc-list" data-crise-fc></ul>
+      </section>
+
+      <section class="cr-block" id="preuves" aria-labelledby="h-preuves">
+        <h2 class="cr-h mono" id="h-preuves">Preuves et sources</h2>
+        <ul class="cr-proofs" data-crise-preuves></ul>
+      </section>
+
+      <section class="cr-block" id="video" aria-labelledby="h-video">
+        <h2 class="cr-h mono" id="h-video">Vidéo de l'équipage</h2>
+        <figure class="cr-video">
+          <div class="cr-video__frame" data-crise-video></div>
+          <figcaption class="mono"></figcaption>
+        </figure>
+      </section>
+
+      <section class="cr-block" id="faq" aria-labelledby="h-faq">
+        <h2 class="cr-h mono" id="h-faq">Questions fréquentes</h2>
+        <div class="cr-faq-list" data-crise-faq></div>
+      </section>
+
+      <section class="cr-block cr-contact" aria-labelledby="h-contact">
+        <h2 class="cr-h mono" id="h-contact">Contacts</h2>
+        <ul>
+          <li><b>Médias</b><span>Cellule de communication du CCA · <a href="index.html#contact">contact presse</a></span></li>
+          <li><b>Grand public</b><span>Cette page est mise à jour à chaque transmission. Merci de la consulter avant d'appeler le standard.</span></li>
+          <li><b>Familles de l'équipage</b><span>Les familles des astronautes ne sont pas des sources d'information. Merci de les laisser en paix.</span></li>
+        </ul>
+      </section>
+    </div>
+    <noscript><div class="container"><p class="mono">Activez JavaScript pour afficher les informations du centre de crise.</p></div></noscript>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer footer--slim">
+    <div class="footer__bar">
+      <div class="container footer__bottom">
+        <span class="mono">© 2026 Gourmandises Studio · CCA</span>
+        <a class="mono" href="index.html">← Retour au Centre de Contrôle</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="factcheck.js?v=27"></script>
+  <script src="crise.js?v=1"></script>
+  <script src="main.js?v=25"></script>
+</body>
+</html>
