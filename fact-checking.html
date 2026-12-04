@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vrai ou faux · Fact-checking | Gourmandises Studio | Mission AURORA</title>
+  <meta name="description" content="Les rumeurs sur la mission AURORA vérifiées par la cellule de communication du Centre de Contrôle : vrai, faux ou trompeur, avec les sources officielles.">
+  <meta name="theme-color" content="#1B0102">
+  <link rel="icon" type="image/svg+xml" href="assets/logo-mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=BBH+Hegarty&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=29">
+  <script>
+    // mode dégradé seulement si on l'a gardé actif ou avec ?tempete=1
+    (function (d) {
+      d.classList.add("js");
+      var q = new URLSearchParams(location.search).get("tempete"), on;
+      try { on = q ? q === "1" : sessionStorage.getItem("aurora-tempete") === "1"; } catch (e) { on = q === "1"; }
+      if (on) d.classList.add("is-degraded");
+    })(document.documentElement);
+  </script>
+</head>
+<body class="page-fc">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+
+  <!-- bandeau d'alerte : état des communications -->
+  <div class="alert" role="status" aria-live="polite">
+    <p class="alert__msg">
+      <span class="alert__dot" aria-hidden="true"></span>
+      <b class="alert__state" data-alert-state>Liaison nominale</b>
+      <span class="alert__detail" data-alert-detail>Communications Terre · Odyssey IV rétablies · Débit 100&nbsp;%</span>
+    </p>
+    <button class="alert__toggle" type="button" aria-pressed="false" data-storm-toggle>Simuler la tempête</button>
+  </div>
+
+  <!-- header -->
+  <header class="header" id="top">
+    <a class="brand" href="index.html" aria-label="Gourmandises Studio, retour à l'accueil">
+      <img class="brand__logo" src="assets/logo-full-creme.svg" alt="" width="894" height="129">
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Navigation principale">
+      <a href="index.html#mission">Mission</a>
+      <a href="index.html#odyssey">Odyssey IV</a>
+      <a href="index.html#equipage">Équipage</a>
+      <a href="index.html#images">Images</a>
+      <a href="index.html#decouverte">Découverte</a>
+      <a href="index.html#journal">Journal</a>
+      <a href="index.html#cellule">La cellule</a>
+      <a class="is-current" href="fact-checking.html" aria-current="page">Vrai ou faux</a>
+      <a class="nav__live" href="eva.html"><i aria-hidden="true"></i>EVA<span class="nav__more"> en direct</span></a>
+      <a class="nav__cta" href="index.html#contact">Contact presse</a>
+    </nav>
+
+    <button class="burger" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main id="contenu" class="fcp">
+    <section class="fcp-top" aria-labelledby="fcp-title">
+      <div class="container">
+        <p class="mono label">[ Vérifié ] Fact-checking</p>
+        <h1 class="fcp-top__title" id="fcp-title">Vrai, faux<br><em>ou trompeur&nbsp;?</em></h1>
+        <div class="fcp-top__row">
+          <p class="fcp-top__lead">
+            Depuis l'annonce de la découverte, des rumeurs circulent sur la mission AURORA. La cellule de communication
+            les vérifie une par une, à partir des seules sources officielles du Centre de Contrôle. Lisez la rumeur,
+            faites-vous votre avis, puis révélez le verdict.
+          </p>
+          <dl class="fcp-top__meta mono">
+            <div><dt class="muted">Rumeurs vérifiées</dt><dd data-fc-total>--</dd></div>
+            <div><dt class="muted">Dernière vérification</dt><dd data-fc-update>--</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="fcp-main" aria-label="Rumeurs vérifiées">
+      <div class="container">
+        <div class="fcp-tools mono">
+          <div class="fcp-filters" role="group" aria-label="Filtrer par verdict">
+            <button type="button" data-fc-filter="toutes" aria-pressed="true">Toutes</button>
+            <button class="f--faux" type="button" data-fc-filter="faux" aria-pressed="false">Faux</button>
+            <button class="f--trompeur" type="button" data-fc-filter="trompeur" aria-pressed="false">Trompeur</button>
+            <button class="f--vrai" type="button" data-fc-filter="vrai" aria-pressed="false">Vrai</button>
+          </div>
+          <p class="fcp-counts muted" data-fc-counts></p>
+          <button class="fcp-all" type="button" data-fc-all aria-pressed="false">Tout révéler</button>
+        </div>
+
+        <ol class="fc-list" data-fc-list></ol>
+
+        <aside class="fcp-tips" aria-labelledby="tips-title">
+          <h2 class="mono" id="tips-title">Avant de partager une info sur la mission</h2>
+          <ol>
+            <li><b>Vérifiez la source.</b> Les informations officielles sont publiées par le Centre de Contrôle AURORA, sur ce site.</li>
+            <li><b>Regardez la date.</b> Chaque transmission est horodatée en UTC. Une image sans date ni auteur doit alerter.</li>
+            <li><b>Méfiez-vous des vidéos choc.</b> Les montages truqués (deepfakes) existent : aucune vidéo de la mission ne circule sans être publiée ici.</li>
+          </ol>
+          <p class="mono muted">Vous avez vu passer une rumeur qui n'est pas listée&nbsp;? <a href="index.html#contact">Signalez-la à la cellule</a>.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="fcp-src" aria-labelledby="src-title">
+      <div class="container">
+        <div class="fcp-src__head">
+          <h2 class="mono" id="src-title">Sources officielles citées</h2>
+          <p class="mono muted">Transmissions et communiqués du Centre de Contrôle AURORA · heures UTC</p>
+        </div>
+        <ol class="src-list" data-fc-sources></ol>
+      </div>
+    </section>
+    <noscript><div class="container"><p class="mono muted">Activez JavaScript pour afficher les vérifications.</p></div></noscript>
+  </main>
+
+  <!-- footer -->
+  <footer class="footer footer--slim">
+    <div class="footer__bar">
+      <div class="container footer__bottom">
+        <span class="mono">© 2026 Gourmandises Studio · CCA</span>
+        <a class="mono" href="index.html">← Retour au Centre de Contrôle</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="factcheck.js?v=27"></script>
+  <script src="main.js?v=24"></script>
+</body>
+</html>

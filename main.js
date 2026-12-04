@@ -449,7 +449,7 @@
     alertDetail.innerHTML = on
       ? 'Tempête classe M4 · COM-DEGRAD · Débit <span data-signal>10</span>&nbsp;%'
       : "Communications Terre · Odyssey IV rétablies · Débit 100&nbsp;%";
-    linkStatus.textContent = on ? "Liaison Odyssey IV instable" : "Liaison Odyssey IV active";
+    if (linkStatus) linkStatus.textContent = on ? "Liaison Odyssey IV instable" : "Liaison Odyssey IV active";
     if (save) try { sessionStorage.setItem("aurora-tempete", on ? "1" : "0"); } catch (e) {}
     stopStorm();
     if (on) startStorm();
@@ -460,9 +460,11 @@
 
   // horloge utc
   const clock = document.querySelector("[data-clock]");
-  const tick = () => { clock.textContent = new Date().toISOString().slice(11, 19); };
-  tick();
-  setInterval(tick, 1000);
+  if (clock) {
+    const tick = () => { clock.textContent = new Date().toISOString().slice(11, 19); };
+    tick();
+    setInterval(tick, 1000);
+  }
 
   // apparitions au scroll
   const reveals = document.querySelectorAll(".reveal");
