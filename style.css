@@ -964,6 +964,16 @@ strong { font-weight: 700; color: var(--cream); }
 .dvis__cap span { color: var(--amber); }
 .dvis__cap em { font-style: normal; flex-basis: 100%; padding-left: 1.6rem; opacity: .7; }
 
+.dvis__img--chart { display: grid; place-items: center; padding: .6rem; background: radial-gradient(ellipse at 20% 40%, rgba(245, 244, 223, .06), transparent 60%), var(--night); }
+.dchart { width: 100%; height: 100%; font-family: var(--font-mono); }
+.ch-grid { stroke: rgba(245, 244, 223, .08); }
+.ch-axis { stroke: var(--muted); }
+.ch-lab { fill: var(--muted); font-size: 11px; }
+.ch-area { fill: rgba(255, 171, 59, .12); }
+.ch-line { fill: none; stroke: var(--amber); stroke-width: 2; stroke-linejoin: round; }
+.ch-now { stroke: var(--cream); stroke-dasharray: 3 3; opacity: .6; }
+.ch-dot { fill: var(--cream); stroke: var(--red); stroke-width: 2; }
+
 /* faq */
 .faq { border-top: 1px solid var(--line); }
 .faq__item { border-bottom: 1px solid var(--line); }
