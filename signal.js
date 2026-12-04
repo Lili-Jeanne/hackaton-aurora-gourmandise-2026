@@ -66,13 +66,16 @@ const SIGNAL = {
 
   // état : `sim` = instant affiché (s depuis la pulsation n°1)
   const st = { sim: live(), follow: true, paused: false, speed: 1, win: 3, chan: { light: true, em: true }, hover: null };
+  // archive : ?regime=47 rejoue le premier rythme, avant l'accélération de 10:31 (utilisé par le récit de la mission)
+  const archive = new URLSearchParams(location.search).get("regime") === "47";
+  if (archive) { st.sim = R[0].t + 5 * 3600; st.follow = false; }
   let lastFrame = performance.now(), visible = true, W = 0, H = 0, dpr = 1, prevPulse = pulseNo(st.sim);
 
   function setPressed(sel, val, attr) { $$(sel).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset[attr] === String(val)))); }
   function sync() {
     const behind = live() - st.sim;
     const isLive = st.follow;
-    out.mode.textContent = st.paused ? "Pause" : st.speed > 1 ? `Relecture ×${st.speed}` : isLive ? "Direct" : `Différé −${Math.round(behind)} s`;
+    out.mode.textContent = st.paused ? "Pause" : st.speed > 1 ? `Relecture ×${st.speed}` : isLive ? "Direct" : archive && reg(st.sim) === R[0] ? "Archive · 04.12" : `Différé −${Math.round(behind)} s`;
     root.classList.toggle("is-paused", st.paused);
     root.classList.toggle("is-live", isLive);
     btnPlay.setAttribute("aria-pressed", String(st.paused));
